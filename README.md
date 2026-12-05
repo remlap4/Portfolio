@@ -1,3 +1,3 @@
-# resume
+# Portfolio
 My resume — Palmer Zukerman Schure.
-Link accessible at https://remlap4.github.io/resume/
+Link accessible at https://remlap4.github.io/Portfolio/
