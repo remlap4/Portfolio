@@ -48,20 +48,6 @@ resumeMenu.addEventListener('keydown', (event) => {
 // Quiz content. `correct` is the zero-based index in the answers array.
 const questionBank = [
   {
-    question: 'How many fiber monitoring points did my system at Bell score daily?',
-    answers: ['400', '4,000', '40,000'],
-    correct: 2,
-    explanation:
-      '40,000 monitoring points, using LightGBM, change detection, and network-topology features.',
-  },
-  {
-    question: 'What was the matching engine’s measured in-memory throughput?',
-    answers: ['2,000 commands/sec', '200,000 commands/sec', '2 million commands/sec'],
-    correct: 2,
-    explanation:
-      '2 million commands per second, with pooled storage and reusable buffers to reduce hot-path allocations.',
-  },
-  {
     question: 'Which method performed better in my reported highly non-IID experiment?',
     answers: ['FedAvg', 'FedProx', 'They tied'],
     correct: 1,
@@ -69,26 +55,51 @@ const questionBank = [
       'FedProx reached 70% accuracy compared with 55% for FedAvg in that experimental setting.',
   },
   {
-    question: 'What did the roughly 90% accuracy in the expression research measure?',
+    question: 'Why can retail sportsbook odds differ from the true probabilities?',
     answers: [
-      'Alzheimer’s diagnosis',
-      'Facial-expression classification',
-      'Image generation quality',
+      'Any difference must be a pricing mistake',
+      'Maximizing profit doesn’t always mean offering the most accurate odds',
+      'Odds reflect only how much money has been bet on each side',
     ],
     correct: 1,
     explanation:
-      'Facial-expression classification on held-out data—not Alzheimer’s diagnostic accuracy.',
+      'Sportsbooks price for profit, accounting for customer betting behavior and their exposure—not just outcome probabilities.',
   },
   {
-    question: 'What happened to ambiguous records in my NBA odds pipeline?',
+    question:
+      'Why compare raw pixels with HOG, LBP, and facial action units in my expression-recognition research?',
     answers: [
-      'They were included anyway',
-      'They were automatically quarantined',
-      'They were matched at random',
+      'To investigate how the choice of input representation affects classification performance',
+      'To establish that more preprocessing always improves accuracy',
+      'To show that expression recognition and Alzheimer’s diagnosis are equivalent',
+    ],
+    correct: 0,
+    explanation:
+      'I compared input representations under a common experimental protocol to evaluate their effect on facial-expression classification. More preprocessing is not necessarily better.',
+  },
+  {
+    question:
+      'Why did my fault-risk system consider how connections were linked, rather than evaluating each connection in isolation?',
+    answers: [
+      'Connections sharing infrastructure always fail at the same time',
+      'Network structure makes historical measurements unnecessary',
+      'Several degrading connections may point to a shared upstream fault',
+    ],
+    correct: 2,
+    explanation:
+      'Network-topology features helped identify shared upstream problems alongside measurements and change-detection signals.',
+  },
+  {
+    question:
+      'Why did I test my optimized matching engine against a separate, simpler reference engine?',
+    answers: [
+      'Both engines should process commands at the same speed',
+      'Faster processing isn’t useful if an optimization changes which orders execute',
+      'Matching results prove the optimized engine has no possible bugs',
     ],
     correct: 1,
     explanation:
-      'They were quarantined so uncertain event or market matches would not quietly enter the analysis.',
+      'Randomized differential testing compared behavior against an independent implementation, helping catch correctness errors that benchmarks alone wouldn’t reveal.',
   },
 ];
 const quizContent = document.querySelector('#quiz-content');
@@ -96,14 +107,13 @@ let questions = [];
 let current = 0;
 let score = 0;
 
-// Shuffle a copy so each attempt gets three distinct questions.
+// Include all questions, shuffling their order for each attempt.
 function startQuiz(focus = false) {
   questions = [...questionBank];
   for (let i = questions.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [questions[i], questions[j]] = [questions[j], questions[i]];
   }
-  questions = questions.slice(0, 3);
   current = 0;
   score = 0;
   renderQuestion(focus);
