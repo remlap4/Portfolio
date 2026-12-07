@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore Palmer Zukerman Schure’s limit order book: price-time priority, partial fills, cancellation, and replacement."
+    />
+    <title>Order book playground | Palmer Zukerman Schure</title>
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="demo.css" />
+    <script type="module" src="demo.mjs"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href="../../" aria-label="Portfolio home">PZS<span>.</span></a>
+      <nav aria-label="Project navigation">
+        <a href="../../#work">← All work</a
+        ><a href="https://github.com/remlap4/Order_Book">C++ repository ↗</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <section class="project-intro">
+        <p class="eyebrow">Independent project / Systems engineering</p>
+        <h1>Inside the<br />order book<span>.</span></h1>
+        <p class="intro">
+          Every order has a price. Every queue has a story.<br />Watch the market move, pause it,
+          and place your own orders.
+        </p>
+        <p class="demo-disclosure">
+          This JavaScript playground illustrates the matching rules of my scaled-down C++ engine. It
+          is not running the C++ implementation or measuring its performance.
+        </p>
+        <div class="hero-links">
+          <a class="primary-link" href="#playground">Try the playground ↓</a
+          ><a href="#implementation">Behind the implementation</a>
+        </div>
+      </section>
+
+      <!-- Guided commands and manual commands use the same matching model. -->
+      <section id="playground" aria-labelledby="playground-title">
+        <div class="section-heading">
+          <h2 id="playground-title">Order book playground</h2>
+          <p>One instrument · limit orders · integer ticks</p>
+        </div>
+        <noscript
+          ><p class="noscript-note">
+            Enable JavaScript to run the playground. The matching rules and implementation notes
+            below are still available.
+          </p></noscript
+        >
+        <div class="playground-controls">
+          <div class="mode-controls">
+            <label for="mode"
+              >Mode<select id="mode">
+                <option value="simulation">Continuous simulation</option>
+                <option value="guided">Guided walkthrough</option>
+              </select></label
+            >
+            <label class="scenario-label" for="scenario" hidden
+              >Walkthrough<select id="scenario">
+                <option value="fifo">Price-time priority</option>
+                <option value="sweep">Partial fills &amp; price limits</option>
+                <option value="cancel">Cancellation</option>
+                <option value="replace">Replacement &amp; queue priority</option>
+              </select></label
+            >
+          </div>
+          <div class="transport">
+            <span id="run-status" class="run-status">Paused</span
+            ><button id="play" type="button" aria-pressed="false">▶ Play</button
+            ><button id="step" type="button" class="secondary">Step →</button
+            ><button id="reset" type="button" class="secondary">Reset</button
+            ><label class="speed-label" for="speed"
+              ><span class="sr-only">Playback speed</span
+              ><select id="speed">
+                <option value="1600">Slow</option>
+                <option value="800" selected>1×</option>
+                <option value="350">Fast</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div class="workspace">
+          <div class="book-panel">
+            <div class="book-summary">
+              <div><span>Best bid</span><strong id="best-bid">—</strong></div>
+              <div><span>Best ask</span><strong id="best-ask">—</strong></div>
+              <div><span>Live orders</span><strong id="live-count">0</strong></div>
+              <div><span>Commands</span><strong id="command-count">0</strong></div>
+            </div>
+            <div class="ladder-toolbar">
+              <span>DEMO / INTEGER TICKS</span>
+              <div class="view-toggle" role="group" aria-label="Depth visualization">
+                <button id="view-bars" type="button" aria-pressed="true">Bars</button
+                ><button id="view-line" type="button" aria-pressed="false">Step line</button>
+              </div>
+            </div>
+            <p id="depth-legend" class="depth-legend">
+              Bars: quantity at each price · shared scale across both sides
+            </p>
+            <div class="ladder-columns" aria-hidden="true">
+              <span>Price</span><span>Qty</span><span id="depth-heading">Level quantity</span
+              ><span>FIFO · first → last</span>
+            </div>
+            <section class="ladder-side sell-side" aria-labelledby="asks-heading">
+              <h3 id="asks-heading">SELL / ASKS <span>Higher prices above</span></h3>
+              <div id="asks" class="ladder-rows" role="list" aria-label="Sell price levels"></div>
+            </section>
+            <div class="spread-band">
+              <div><span>Last trade</span><strong id="last-price">—</strong></div>
+              <div>
+                <span>Spread</span><strong><span id="spread">—</span> <small>ticks</small></strong>
+              </div>
+              <span class="spread-caption">Best ask ↑<br />Best bid ↓</span>
+            </div>
+            <section class="ladder-side buy-side" aria-labelledby="bids-heading">
+              <h3 id="bids-heading">BUY / BIDS <span>Lower prices below</span></h3>
+              <div id="bids" class="ladder-rows" role="list" aria-label="Buy price levels"></div>
+            </section>
+            <p class="queue-help">
+              Each chip is <strong>#ID × remaining quantity</strong>. Select a chip to cancel or
+              replace it. All levels shown; equal-height rows represent price levels, not equal
+              price intervals.
+            </p>
+          </div>
+          <div class="right-rail">
+            <aside class="manual-panel" aria-labelledby="manual-title">
+              <p class="eyebrow">Make it your own</p>
+              <h3 id="manual-title">Submit a command</h3>
+              <p>
+                Manual commands pause playback. Submit an order, inspect the result, then press Play
+                to continue.
+              </p>
+              <form id="order-form">
+                <label for="operation"
+                  >Action<select id="operation" name="kind">
+                    <option value="ADD">Add order</option>
+                    <option value="CANCEL">Cancel order</option>
+                    <option value="REPLACE">Replace order</option>
+                  </select></label
+                >
+                <div class="form-row">
+                  <label for="order-id"
+                    >Order ID · editable<input
+                      id="order-id"
+                      name="id"
+                      type="number"
+                      min="1"
+                      max="999999"
+                      step="1"
+                      value="13"
+                      required /></label
+                  ><label id="side-field" for="side"
+                    >Side<select id="side" name="side">
+                      <option value="BUY">Buy</option>
+                      <option value="SELL">Sell</option>
+                    </select></label
+                  >
+                </div>
+                <div class="form-row" id="price-quantity">
+                  <label for="price"
+                    >Price · ticks<input
+                      id="price"
+                      name="price"
+                      type="number"
+                      min="1"
+                      max="100000"
+                      step="1"
+                      value="13"
+                      required /></label
+                  ><label for="quantity"
+                    >Remaining quantity<input
+                      id="quantity"
+                      name="quantity"
+                      type="number"
+                      min="1"
+                      max="10000"
+                      step="1"
+                      value="3"
+                      required
+                  /></label>
+                </div>
+                <p id="action-help" class="input-help">
+                  A crossing limit order matches immediately; any remainder rests.
+                </p>
+                <button type="submit">Submit command →</button>
+              </form>
+              <p class="input-help id-help">
+                After an accepted add, the ID advances to the next unused number. You can still edit
+                it to try a duplicate.
+              </p>
+              <button id="clear" type="button" class="text-button">Start with an empty book</button>
+            </aside>
+            <section class="tape-panel" aria-labelledby="tape-title">
+              <div class="event-heading">
+                <h3 id="tape-title">Recent trades</h3>
+                <span>Newest first</span>
+              </div>
+              <div class="tape-header">
+                <span>Time</span><span>Price</span><span>Qty</span><span>Taker</span>
+              </div>
+              <ol id="trades"></ol>
+              <p class="input-help">
+                Synthetic orders, matched by the engine. No live market data.
+              </p>
+            </section>
+          </div>
+        </div>
+        <div class="walkthrough-note">
+          <p id="step-count" class="eyebrow">Simulation ready</p>
+          <p id="narration" role="status" aria-live="polite"></p>
+          <code id="last-command">No command yet</code>
+        </div>
+        <section class="event-panel" aria-labelledby="events-title">
+          <div class="event-heading">
+            <h3 id="events-title">Execution log</h3>
+            <span id="event-count">0 events</span>
+          </div>
+          <ol id="events" aria-label="Command acknowledgements, rejections, and trades"></ol>
+          <p class="input-help">
+            Latest 80 events, newest first. A command is accepted before any resulting trades are
+            emitted.
+          </p>
+        </section>
+      </section>
+
+      <section id="implementation" class="implementation" aria-labelledby="implementation-title">
+        <p class="eyebrow">Behind the implementation</p>
+        <h2 id="implementation-title">Simple rules. Consequential details.</h2>
+        <div class="notes-grid">
+          <article>
+            <h3>Price, then arrival</h3>
+            <p>
+              A buy takes the lowest eligible ask; a sell takes the highest eligible bid. Orders at
+              the same price match in arrival order. Trades execute at the resting order’s price.
+            </p>
+          </article>
+          <article>
+            <h3>An order has a lifecycle</h3>
+            <p>
+              Partial fills leave the remaining quantity in place. Cancellation removes only the
+              remainder. Replacement keeps the ID and side but resets queue priority—even if the
+              size decreases.
+            </p>
+          </article>
+          <article>
+            <h3>Rejection preserves the book</h3>
+            <p>
+              Duplicate live IDs and unknown cancellations are rejected. Replacements are validated
+              before removing the old order, so invalid input does not destroy a resting order.
+            </p>
+          </article>
+        </div>
+        <div class="implementation-note">
+          <h3>The C++ baseline</h3>
+          <p>
+            The linked repository uses ordered price maps, FIFO lists, and an ID index. Its
+            independent reference model and replay examples provide the behavioral reference for
+            this browser demo. The browser uses a small arrival-ordered array and scans for the next
+            eligible match.
+          </p>
+          <p>
+            This playground supports only single-instrument, good-till-cancelled limit orders. There
+            are no market orders, accounts, live prices, or self-trade prevention. Prices are
+            integer ticks, not currency amounts. Browser limits: 100 live orders, IDs up to 999,999,
+            prices up to 100,000 ticks, and quantities up to 10,000.
+          </p>
+          <p>
+            The optimized C++ project described on the portfolio uses different storage and has
+            separate performance results. The baseline repository and this browser illustration
+            should not be read as reproducing those optimization claims.
+          </p>
+          <div class="source-links">
+            <a href="https://github.com/remlap4/Order_Book">View C++ repository ↗</a
+            ><a
+              href="https://github.com/remlap4/Order_Book/blob/f19e1043e87a50034381b3b35364c2a557aa5158/docs/contract.md"
+              >Matching contract ↗</a
+            ><a
+              href="https://github.com/remlap4/Order_Book/blob/f19e1043e87a50034381b3b35364c2a557aa5158/results/baseline-2026-12-06.md"
+              >Baseline benchmarks ↗</a
+            >
+          </div>
+        </div>
+        <details class="technical-details">
+          <summary>
+            Original project: implementation &amp; performance notes
+            <span aria-hidden="true">+</span>
+          </summary>
+          <div class="project-body" id="original-notes">
+            <ul>
+              <li>
+                <strong>Matching semantics.</strong> Built a low-latency C++ limit order book and
+                matching engine using price-time priority: orders are prioritized by price, with
+                FIFO ordering within a price level.
+              </li>
+              <li>
+                <strong>Core data structures.</strong> Represented prices as integer ticks and
+                organized the book with ordered price maps and indexed FIFO queues.
+              </li>
+              <li>
+                <strong>Cancellation.</strong> Used direct price-level handles and eliminated
+                redundant tree lookups to achieve expected amortized O(1) cancellation.
+              </li>
+              <li>
+                <strong>Memory management.</strong> Reduced allocations on the processing hot path
+                through pooled order storage, reusable event buffers, and hash-table reservation.
+              </li>
+              <li>
+                <strong>Throughput and latency.</strong> Achieved 2 million commands per second,
+                with measured median in-memory processing latency of 450 ns and p99 latency of 3 µs.
+              </li>
+              <li>
+                <strong>Deterministic testing.</strong> Validated execution semantics and book-state
+                invariants with deterministic edge-case tests.
+              </li>
+              <li>
+                <strong>Differential testing.</strong> Used randomized differential testing against
+                an independent reference engine to compare behavior across generated cases.
+              </li>
+              <li>
+                <strong>Runtime validation.</strong> Used sanitizers alongside semantic and
+                invariant checks as part of the validation process.
+              </li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a href="../../#work">← Back to selected work</a>
+      <div class="footer-links">
+        <a href="mailto:palmer.schure@gmail.com">Email ↗</a
+        ><a href="https://github.com/remlap4">GitHub ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

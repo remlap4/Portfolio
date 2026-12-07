@@ -101,7 +101,9 @@
             <p class="stack">LightGBM <span>·</span> Impala <span>·</span> C++</p>
             <!-- Keep the full overview here so it is available without JavaScript. -->
             <details class="project-details">
-              <summary>Explore this work <span aria-hidden="true">↗</span></summary>
+              <summary aria-label="Explore Fault-risk ranking">
+                Explore this work <span aria-hidden="true">↗</span>
+              </summary>
               <div class="project-body">
                 <p class="eyebrow">
                   Bell Canada · Business Intelligence Analyst Intern · Summer 2023
@@ -176,51 +178,13 @@
               <p class="visual-note">Measured in-memory performance</p>
             </figure>
             <p class="stack">C++ <span>·</span> Performance <span>·</span> Differential testing</p>
-            <details class="project-details">
-              <summary>Explore this work <span aria-hidden="true">↗</span></summary>
-              <div class="project-body">
-                <p class="eyebrow">Independent project · January – March 2026</p>
-                <h2>Limit order book &amp; matching engine</h2>
-                <ul>
-                  <li>
-                    <strong>Matching semantics.</strong> Built a low-latency C++ limit order book
-                    and matching engine using price-time priority: orders are prioritized by price,
-                    with FIFO ordering within a price level.
-                  </li>
-                  <li>
-                    <strong>Core data structures.</strong> Represented prices as integer ticks and
-                    organized the book with ordered price maps and indexed FIFO queues.
-                  </li>
-                  <li>
-                    <strong>Cancellation.</strong> Used direct price-level handles and eliminated
-                    redundant tree lookups to achieve expected amortized O(1) cancellation.
-                  </li>
-                  <li>
-                    <strong>Memory management.</strong> Reduced allocations on the processing hot
-                    path through pooled order storage, reusable event buffers, and hash-table
-                    reservation.
-                  </li>
-                  <li>
-                    <strong>Throughput and latency.</strong> Achieved 2 million commands per second,
-                    with measured median in-memory processing latency of 450 ns and p99 latency of 3
-                    µs.
-                  </li>
-                  <li>
-                    <strong>Deterministic testing.</strong> Validated execution semantics and
-                    book-state invariants with deterministic edge-case tests.
-                  </li>
-                  <li>
-                    <strong>Differential testing.</strong> Used randomized differential testing
-                    against an independent reference engine to compare behavior across generated
-                    cases.
-                  </li>
-                  <li>
-                    <strong>Runtime validation.</strong> Used sanitizers alongside semantic and
-                    invariant checks as part of the validation process.
-                  </li>
-                </ul>
-              </div>
-            </details>
+            <a
+              aria-label="Explore Limit order book &amp; matching engine"
+              class="project-page-link"
+              href="projects/order-book/"
+            >
+              Explore this work <span aria-hidden="true">↗</span>
+            </a>
           </article>
 
           <!-- More selected work: odds analysis and the two research projects. -->
@@ -238,7 +202,9 @@
             </p>
             <p class="stack">Python · SQLite</p>
             <details class="project-details">
-              <summary>Explore this work <span aria-hidden="true">↗</span></summary>
+              <summary aria-label="Explore NBA odds pipeline">
+                Explore this work <span aria-hidden="true">↗</span>
+              </summary>
               <div class="project-body">
                 <p class="eyebrow">Independent project · May 2025 – Present</p>
                 <h2>NBA odds pipeline</h2>
@@ -296,7 +262,9 @@
             </p>
             <p class="stack">PyTorch · Flower</p>
             <details class="project-details">
-              <summary>Explore this work <span aria-hidden="true">↗</span></summary>
+              <summary aria-label="Explore Federated learning">
+                Explore this work <span aria-hidden="true">↗</span>
+              </summary>
               <div class="project-body">
                 <p class="eyebrow">McGill University · Professor Abbas Khalili · Summer 2025</p>
                 <h2>Federated learning</h2>
@@ -355,7 +323,9 @@
             </p>
             <p class="stack">TensorFlow · AffectNet</p>
             <details class="project-details">
-              <summary>Explore this work <span aria-hidden="true">↗</span></summary>
+              <summary aria-label="Explore Expression recognition">
+                Explore this work <span aria-hidden="true">↗</span>
+              </summary>
               <div class="project-body">
                 <p class="eyebrow">McGill University · Professor Faten M’hiri · Summer 2025</p>
                 <h2>Expression recognition</h2>

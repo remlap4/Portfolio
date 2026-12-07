@@ -1,13 +1,22 @@
 /* Theme values shared across the page. */
 :root {
-  --paper: #fafbf8;
-  --white: #fff;
-  --ink: #242c25;
-  --muted: #6c7469;
-  --line: #dce1d6;
-  --wash: #eff2eb;
-  --accent: #536c4f;
+  --paper: #f4efdf;
+  --white: #fffcf3;
+  --ink: #243c32;
+  --muted: #64725f;
+  --line: #d5dac5;
+  --wash: #e5e9d6;
+  --accent: #287756;
   --radius: 9px;
+
+  /* Dark surfaces use the same forest palette as the light page shell. */
+  --forest-deep: #13271f;
+  --forest-surface: #1d352b;
+  --forest-raised: #284438;
+  --forest-line: #3b5848;
+  --forest-text: #f4efdf;
+  --forest-muted: #b0bda6;
+  --forest-accent: #b7d89a;
 }
 
 /* Base styles and keyboard navigation. */
@@ -125,7 +134,7 @@ summary::-webkit-details-marker {
   right: 0;
   top: calc(100% + 10px);
   width: 265px;
-  background: white;
+  background: var(--white);
   border: 1px solid var(--line);
   box-shadow: 0 12px 32px #24302013;
   padding: 8px;
@@ -228,6 +237,7 @@ h1 {
   gap: 20px;
 }
 .project-card {
+  position: relative;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -321,7 +331,7 @@ h3 {
 }
 .bar-track {
   height: 20px;
-  background: #e3e8dd;
+  background: #d9e1c9;
 }
 .bar {
   height: 100%;
@@ -329,11 +339,11 @@ h3 {
 }
 .before {
   width: 25%;
-  background: #a6b29b;
+  background: #95ad78;
 }
 .after {
   width: 70%;
-  background: #607657;
+  background: #287756;
 }
 .visual-note {
   font-size: 10px;
@@ -348,7 +358,7 @@ h3 {
   margin: 25px 0;
 }
 .engine-flow span:not([aria-hidden]) {
-  background: #e1e7d9;
+  background: #d9e3c9;
   padding: 7px 8px;
   border-radius: 3px;
   font-size: 10px;
@@ -547,7 +557,7 @@ h3 {
 }
 .answer {
   border: 1px solid #cbd4c2;
-  background: white;
+  background: var(--white);
   text-align: left;
   padding: 12px 16px;
   border-radius: 4px;
@@ -887,4 +897,60 @@ dialog::backdrop {
   .project-card:hover {
     transform: none;
   }
+}
+
+/* The matching-engine card opens its dedicated demo page. */
+.project-page-link {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.project-page-link span {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* Extend the existing link or summary across its card. Keeping the native
+   control preserves keyboard access and open-in-new-tab behavior for links.
+   Expanded no-JS details stay selectable instead of being covered by the target. */
+.project-page-link::after,
+.project-details:not([open]) > summary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.project-card:has(.project-page-link:focus-visible),
+.project-card:has(.project-details > summary:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Warm paper surfaces with forest accents across the portfolio. */
+.project-card {
+  border-top: 3px solid var(--accent);
+}
+.hero .eyebrow,
+.project-metric strong,
+.engine-stats strong {
+  color: var(--accent);
+}
+.resume-menu > summary {
+  background: var(--accent);
+}
+.primary-link {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.photo-placeholder,
+.quiz-section {
+  background: var(--wash);
 }
