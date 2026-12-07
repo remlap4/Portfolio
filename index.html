@@ -25,6 +25,7 @@
       content="Palmer Zukerman Schure — Software Engineering &amp; Machine Learning"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script src="work-layout.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -69,300 +70,317 @@
       <!-- One collection for independent projects, research, and work experience. -->
       <section id="work" class="work" aria-labelledby="work-title">
         <div class="section-heading">
-          <h2 id="work-title">Selected work</h2>
+          <h2 id="work-title" class="visually-hidden">Selected work</h2>
+          <div class="work-filters" role="group" aria-label="Bring a category to the top" hidden>
+            <button type="button" data-category="experience" aria-pressed="false">
+              Experience
+            </button>
+            <button type="button" data-category="research" aria-pressed="false">Research</button>
+            <button type="button" data-category="projects" aria-pressed="true">Projects</button>
+          </div>
           <p>Different settings. The same curiosity.</p>
         </div>
-        <div class="project-grid">
-          <!-- Featured work: Bell Canada and the matching engine. -->
-          <article class="project-card featured">
-            <div class="card-heading">
-              <p class="eyebrow">Bell Canada · Internship</p>
-              <span class="project-number">01</span>
-            </div>
-            <h3>Fault-risk ranking</h3>
-            <p class="card-description">
-              Finding degrading connections across 40,000 fiber monitoring points, scored daily.
-            </p>
-            <figure class="visual bell-visual">
-              <figcaption>Time-based backtest <span>Top 50 weekly alerts</span></figcaption>
-              <p class="chart-description">Required repair or subsequently developed faults</p>
-              <div class="bar-row">
-                <span>Before</span>
-                <div class="bar-track"><span class="bar before"></span></div>
-                <strong>25%</strong>
+        <p id="work-status" class="visually-hidden" role="status"></p>
+        <div class="work-grid-frame">
+          <div class="project-grid" data-active-category="projects">
+            <!-- Resting order: projects, experience, research. JS promotes the selected category. -->
+            <article class="project-card featured" data-category="projects" data-work="engine">
+              <div class="card-heading">
+                <p class="eyebrow">Independent project</p>
+                <span class="project-number">02</span>
               </div>
-              <div class="bar-row">
-                <span>After</span>
-                <div class="bar-track"><span class="bar after"></span></div>
-                <strong>70%</strong>
+              <h3>Limit order book &amp; matching engine</h3>
+              <div class="card-small-metric">
+                <strong>2M / sec</strong><span>in-memory commands processed</span>
               </div>
-              <p class="visual-note">Reported backtesting results</p>
-            </figure>
-            <p class="stack">LightGBM <span>·</span> Impala <span>·</span> C++</p>
-            <!-- Keep the full overview here so it is available without JavaScript. -->
-            <details class="project-details">
-              <summary aria-label="Explore Fault-risk ranking">
-                Explore this work <span aria-hidden="true">↗</span>
-              </summary>
-              <div class="project-body">
-                <p class="eyebrow">
-                  Bell Canada · Business Intelligence Analyst Intern · Summer 2023
-                </p>
-                <h2>Fault-risk ranking</h2>
-                <ul>
-                  <li>
-                    <strong>Daily data pipelines.</strong> Integrated technician measurements and
-                    service records from SAS, SQL, and Hadoop sources into daily data pipelines.
-                  </li>
-                  <li>
-                    <strong>Data processing.</strong> Implemented custom C++ user-defined functions
-                    in Impala as part of the data-processing workflow.
-                  </li>
-                  <li>
-                    <strong>Risk ranking.</strong> Built an automated fault-risk ranking system that
-                    scored 40,000 fiber monitoring points daily to identify degrading connections
-                    and shared upstream faults.
-                  </li>
-                  <li>
-                    <strong>Modeling approach.</strong> Combined LightGBM with exponentially
-                    weighted moving average (EWMA) and cumulative sum (CUSUM) change detection,
-                    alongside network-topology features.
-                  </li>
-                  <li>
-                    <strong>Backtesting.</strong> Increased the proportion of the top 50 weekly
-                    alerts requiring repair or subsequently developing faults from 25% to 70% in
-                    time-based backtesting.
-                  </li>
-                  <li>
-                    <strong>Field deployment.</strong> Deployed the system in a regional pilot used
-                    by field crews.
-                  </li>
-                  <li>
-                    <strong>Operational recommendations.</strong> Developed installation threshold
-                    recommendations with projected annual net savings of $100K in metro Toronto.
-                  </li>
-                  <li>
-                    <strong>Communication.</strong> Presented a phased rollout strategy to
-                    executives, connecting the technical work to operational decisions and projected
-                    business value.
-                  </li>
-                </ul>
-              </div>
-            </details>
-          </article>
-          <article class="project-card featured">
-            <div class="card-heading">
-              <p class="eyebrow">Independent project</p>
-              <span class="project-number">02</span>
-            </div>
-            <h3>Limit order book &amp; matching engine</h3>
-            <p class="card-description">
-              Price-time priority, careful memory management, and tested execution semantics.
-            </p>
-            <figure class="visual engine-visual">
-              <figcaption>Inside the matching engine <span>C++</span></figcaption>
-              <div class="engine-flow">
-                <span>Incoming order</span><span aria-hidden="true">→</span><span>Price level</span
-                ><span aria-hidden="true">→</span><span>FIFO queue</span>
-              </div>
-              <div class="engine-stats">
-                <div>
-                  <strong>2M<span>/sec</span></strong
-                  ><small>Commands processed</small>
+              <p class="card-description">
+                Price-time priority, careful memory management, and tested execution semantics.
+              </p>
+              <figure class="visual engine-visual">
+                <figcaption>Inside the matching engine <span>C++</span></figcaption>
+                <div class="engine-flow">
+                  <span>Incoming order</span><span aria-hidden="true">→</span
+                  ><span>Price level</span><span aria-hidden="true">→</span><span>FIFO queue</span>
                 </div>
-                <div>
-                  <strong>3<span>µs</span></strong
-                  ><small>p99 processing latency</small>
+                <div class="engine-stats">
+                  <div>
+                    <strong>2M<span>/sec</span></strong
+                    ><small>Commands processed</small>
+                  </div>
+                  <div>
+                    <strong>3<span>µs</span></strong
+                    ><small>p99 processing latency</small>
+                  </div>
                 </div>
-              </div>
-              <p class="visual-note">Measured in-memory performance</p>
-            </figure>
-            <p class="stack">C++ <span>·</span> Performance <span>·</span> Differential testing</p>
-            <a
-              aria-label="Explore Limit order book &amp; matching engine"
-              class="project-page-link"
-              href="projects/order-book/"
-            >
-              Explore this work <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-
-          <!-- More selected work: odds analysis and the two research projects. -->
-          <article class="project-card compact">
-            <div class="card-heading">
-              <p class="eyebrow">Independent project</p>
-              <span class="project-number">03</span>
-            </div>
-            <h3>NBA odds pipeline</h3>
-            <div class="project-metric">
-              <strong>~3M</strong><span>pregame odds snapshots</span>
-            </div>
-            <p class="card-description">
-              Cross-book matching, data quality, and forward-evaluated probability estimates.
-            </p>
-            <p class="stack">Python · SQLite</p>
-            <details class="project-details">
-              <summary aria-label="Explore NBA odds pipeline">
+                <p class="visual-note">Measured in-memory performance</p>
+              </figure>
+              <p class="stack">
+                C++ <span>·</span> Performance <span>·</span> Differential testing
+              </p>
+              <a
+                aria-label="Explore Limit order book &amp; matching engine"
+                class="project-page-link"
+                href="projects/order-book/"
+              >
                 Explore this work <span aria-hidden="true">↗</span>
-              </summary>
-              <div class="project-body">
-                <p class="eyebrow">Independent project · May 2025 – Present</p>
-                <h2>NBA odds pipeline</h2>
-                <ul>
-                  <li>
-                    <strong>Data collection.</strong> Built a Python and SQLite data ingestion
-                    pipeline collecting approximately 3 million pregame NBA odds snapshots across
-                    four sportsbooks and roughly 1,200 games.
-                  </li>
-                  <li>
-                    <strong>Cross-book matching.</strong> Matched events and markets across
-                    sportsbooks so corresponding odds could be compared.
-                  </li>
-                  <li>
-                    <strong>Data quality.</strong> Automatically quarantined ambiguous records
-                    rather than including uncertain matches in the analysis.
-                  </li>
-                  <li>
-                    <strong>Probability estimation.</strong> Developed a de-vigged probability
-                    estimator that accounts for bookmaker margin when deriving probability estimates
-                    from sportsbook prices.
-                  </li>
-                  <li>
-                    <strong>Ensemble design.</strong> Compared individual sharp sportsbooks with
-                    ensembles, varying which bookmakers were included and the weights assigned to
-                    them.
-                  </li>
-                  <li>
-                    <strong>Forward evaluation.</strong> Achieved a 3.8% lower Brier score than
-                    retail consensus across 1,000 forward-evaluated moneyline predictions, measuring
-                    the quality of the probability estimates.
-                  </li>
-                  <li>
-                    <strong>Pricing analysis.</strong> Used ensemble probability estimates to
-                    identify discrepancies in retail sportsbook prices.
-                  </li>
-                  <li>
-                    <strong>Paper evaluation.</strong> Achieved +1.4% average closing-line value
-                    across 800 paper selections over 12 weeks. This is a comparison with closing
-                    prices, not a claim of realized betting profit.
-                  </li>
-                </ul>
+              </a>
+            </article>
+            <article class="project-card featured" data-category="projects" data-work="nba">
+              <div class="card-heading">
+                <p class="eyebrow">Independent project</p>
+                <span class="project-number">03</span>
               </div>
-            </details>
-          </article>
-          <article class="project-card compact">
-            <div class="card-heading">
-              <p class="eyebrow">McGill · Supervised research</p>
-              <span class="project-number">04</span>
-            </div>
-            <h3>Federated learning</h3>
-            <div class="project-metric"><strong>10</strong><span>simulated clients</span></div>
-            <p class="card-description">
-              Comparing FedAvg and FedProx when client data distributions differ.
-            </p>
-            <p class="stack">PyTorch · Flower</p>
-            <details class="project-details">
-              <summary aria-label="Explore Federated learning">
-                Explore this work <span aria-hidden="true">↗</span>
-              </summary>
-              <div class="project-body">
-                <p class="eyebrow">McGill University · Professor Abbas Khalili · Summer 2025</p>
-                <h2>Federated learning</h2>
-                <ul>
-                  <li>
-                    <strong>Research question.</strong> Investigated how differences in the data
-                    available to individual clients affect federated learning, focusing on client
-                    drift, convergence, and the balance between local optimization and global model
-                    consistency.
-                  </li>
-                  <li>
-                    <strong>Implementation.</strong> Implemented FedAvg and FedProx using PyTorch
-                    and Flower, training convolutional neural networks on CIFAR-10 across 10
-                    simulated clients.
-                  </li>
-                  <li>
-                    <strong>Centralized baseline.</strong> Compared federated CNN training with
-                    centralized training to evaluate the trade-offs of learning across distributed
-                    clients.
-                  </li>
-                  <li>
-                    <strong>Data heterogeneity.</strong> Designed controlled experiments that varied
-                    client-level class imbalance, allowing the comparison to examine increasingly
-                    non-IID data distributions rather than assuming every client had similar
-                    training data.
-                  </li>
-                  <li>
-                    <strong>Regularization.</strong> Investigated FedProx’s proximal regularization
-                    and its effect on client drift and convergence, analyzing how local learning
-                    interacts with consistency across the global model.
-                  </li>
-                  <li>
-                    <strong>Results.</strong> Under highly non-IID data distributions, FedProx
-                    achieved 70% accuracy compared with 55% for FedAvg. This comparison reflects the
-                    reported experimental setting, rather than a universal advantage across all
-                    client distributions.
-                  </li>
-                  <li>
-                    <strong>Research output.</strong> Authored and presented a supervised research
-                    paper incorporating a literature review, theoretical analysis, and empirical
-                    evaluation.
-                  </li>
-                </ul>
+              <h3>NBA odds pipeline</h3>
+              <div class="project-metric">
+                <strong>~3M</strong><span>pregame odds snapshots</span>
               </div>
-            </details>
-          </article>
-          <article class="project-card compact">
-            <div class="card-heading">
-              <p class="eyebrow">McGill · Supervised research</p>
-              <span class="project-number">05</span>
-            </div>
-            <h3>Expression recognition</h3>
-            <div class="project-metric"><strong>5</strong><span>input representations</span></div>
-            <p class="card-description">
-              Training Xception models and evaluating facial-expression classification.
-            </p>
-            <p class="stack">TensorFlow · AffectNet</p>
-            <details class="project-details">
-              <summary aria-label="Explore Expression recognition">
-                Explore this work <span aria-hidden="true">↗</span>
-              </summary>
-              <div class="project-body">
-                <p class="eyebrow">McGill University · Professor Faten M’hiri · Summer 2025</p>
-                <h2>Expression recognition</h2>
-                <ul>
-                  <li>
-                    <strong>Research focus.</strong> Investigated facial-expression recognition in
-                    the context of non-invasive Alzheimer’s screening, comparing how different image
-                    representations support expression classification.
-                  </li>
-                  <li>
-                    <strong>Model training.</strong> Trained Xception models from scratch on
-                    AffectNet using TensorFlow.
-                  </li>
-                  <li>
-                    <strong>Feature pipelines.</strong> Developed and compared five
-                    facial-expression classification pipelines using raw pixels, grayscale images,
-                    histogram of oriented gradients (HOG), local binary patterns (LBP), and facial
-                    action units.
-                  </li>
-                  <li>
-                    <strong>Experimental comparison.</strong> Evaluated the alternative input
-                    representations under a common experimental protocol to compare their
-                    facial-expression classification performance.
-                  </li>
-                  <li>
-                    <strong>Results.</strong> Achieved approximately 90% held-out facial-expression
-                    classification accuracy with raw pixels. This metric measures expression
-                    recognition, not Alzheimer’s diagnostic accuracy.
-                  </li>
-                  <li>
-                    <strong>Research output.</strong> Authored and presented a supervised research
-                    paper with a literature review, theoretical analysis, and empirical evaluation.
-                  </li>
-                </ul>
+              <p class="card-description">
+                Cross-book matching, data quality, and forward-evaluated probability estimates.
+              </p>
+              <p class="stack">Python · SQLite</p>
+              <details class="project-details">
+                <summary aria-label="Explore NBA odds pipeline">
+                  Explore this work <span aria-hidden="true">↗</span>
+                </summary>
+                <div class="project-body">
+                  <p class="eyebrow">Independent project · May 2025 – Present</p>
+                  <h2>NBA odds pipeline</h2>
+                  <ul>
+                    <li>
+                      <strong>Data collection.</strong> Built a Python and SQLite data ingestion
+                      pipeline collecting approximately 3 million pregame NBA odds snapshots across
+                      four sportsbooks and roughly 1,200 games.
+                    </li>
+                    <li>
+                      <strong>Cross-book matching.</strong> Matched events and markets across
+                      sportsbooks so corresponding odds could be compared.
+                    </li>
+                    <li>
+                      <strong>Data quality.</strong> Automatically quarantined ambiguous records
+                      rather than including uncertain matches in the analysis.
+                    </li>
+                    <li>
+                      <strong>Probability estimation.</strong> Developed a de-vigged probability
+                      estimator that accounts for bookmaker margin when deriving probability
+                      estimates from sportsbook prices.
+                    </li>
+                    <li>
+                      <strong>Ensemble design.</strong> Compared individual sharp sportsbooks with
+                      ensembles, varying which bookmakers were included and the weights assigned to
+                      them.
+                    </li>
+                    <li>
+                      <strong>Forward evaluation.</strong> Achieved a 3.8% lower Brier score than
+                      retail consensus across 1,000 forward-evaluated moneyline predictions,
+                      measuring the quality of the probability estimates.
+                    </li>
+                    <li>
+                      <strong>Pricing analysis.</strong> Used ensemble probability estimates to
+                      identify discrepancies in retail sportsbook prices.
+                    </li>
+                    <li>
+                      <strong>Paper evaluation.</strong> Achieved +1.4% average closing-line value
+                      across 800 paper selections over 12 weeks. This is a comparison with closing
+                      prices, not a claim of realized betting profit.
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+            <article class="project-card compact" data-category="experience" data-work="bell">
+              <div class="card-heading">
+                <p class="eyebrow">Bell Canada · Internship</p>
+                <span class="project-number">01</span>
               </div>
-            </details>
-          </article>
+              <h3>Fault-risk ranking</h3>
+              <div class="card-small-metric">
+                <strong>40,000</strong><span>monitoring points scored daily</span>
+              </div>
+              <p class="card-description">
+                Finding degrading connections across 40,000 fiber monitoring points, scored daily.
+              </p>
+              <figure class="visual bell-visual">
+                <figcaption>Time-based backtest <span>Top 50 weekly alerts</span></figcaption>
+                <p class="chart-description">Required repair or subsequently developed faults</p>
+                <div class="bar-row">
+                  <span>Before</span>
+                  <div class="bar-track"><span class="bar before"></span></div>
+                  <strong>25%</strong>
+                </div>
+                <div class="bar-row">
+                  <span>After</span>
+                  <div class="bar-track"><span class="bar after"></span></div>
+                  <strong>70%</strong>
+                </div>
+                <p class="visual-note">Reported backtesting results</p>
+              </figure>
+              <p class="stack">LightGBM <span>·</span> Impala <span>·</span> C++</p>
+              <!-- Keep the full overview here so it is available without JavaScript. -->
+              <details class="project-details">
+                <summary aria-label="Explore Fault-risk ranking">
+                  Explore this work <span aria-hidden="true">↗</span>
+                </summary>
+                <div class="project-body">
+                  <p class="eyebrow">
+                    Bell Canada · Business Intelligence Analyst Intern · Summer 2023
+                  </p>
+                  <h2>Fault-risk ranking</h2>
+                  <ul>
+                    <li>
+                      <strong>Daily data pipelines.</strong> Integrated technician measurements and
+                      service records from SAS, SQL, and Hadoop sources into daily data pipelines.
+                    </li>
+                    <li>
+                      <strong>Data processing.</strong> Implemented custom C++ user-defined
+                      functions in Impala as part of the data-processing workflow.
+                    </li>
+                    <li>
+                      <strong>Risk ranking.</strong> Built an automated fault-risk ranking system
+                      that scored 40,000 fiber monitoring points daily to identify degrading
+                      connections and shared upstream faults.
+                    </li>
+                    <li>
+                      <strong>Modeling approach.</strong> Combined LightGBM with exponentially
+                      weighted moving average (EWMA) and cumulative sum (CUSUM) change detection,
+                      alongside network-topology features.
+                    </li>
+                    <li>
+                      <strong>Backtesting.</strong> Increased the proportion of the top 50 weekly
+                      alerts requiring repair or subsequently developing faults from 25% to 70% in
+                      time-based backtesting.
+                    </li>
+                    <li>
+                      <strong>Field deployment.</strong> Deployed the system in a regional pilot
+                      used by field crews.
+                    </li>
+                    <li>
+                      <strong>Operational recommendations.</strong> Developed installation threshold
+                      recommendations with projected annual net savings of $100K in metro Toronto.
+                    </li>
+                    <li>
+                      <strong>Communication.</strong> Presented a phased rollout strategy to
+                      executives, connecting the technical work to operational decisions and
+                      projected business value.
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+            <article class="project-card compact" data-category="research" data-work="federated">
+              <div class="card-heading">
+                <p class="eyebrow">McGill · Supervised research</p>
+                <span class="project-number">04</span>
+              </div>
+              <h3>Federated learning</h3>
+              <div class="project-metric"><strong>10</strong><span>simulated clients</span></div>
+              <p class="card-description">
+                Comparing FedAvg and FedProx when client data distributions differ.
+              </p>
+              <p class="stack">PyTorch · Flower</p>
+              <details class="project-details">
+                <summary aria-label="Explore Federated learning">
+                  Explore this work <span aria-hidden="true">↗</span>
+                </summary>
+                <div class="project-body">
+                  <p class="eyebrow">McGill University · Professor Abbas Khalili · Summer 2025</p>
+                  <h2>Federated learning</h2>
+                  <ul>
+                    <li>
+                      <strong>Research question.</strong> Investigated how differences in the data
+                      available to individual clients affect federated learning, focusing on client
+                      drift, convergence, and the balance between local optimization and global
+                      model consistency.
+                    </li>
+                    <li>
+                      <strong>Implementation.</strong> Implemented FedAvg and FedProx using PyTorch
+                      and Flower, training convolutional neural networks on CIFAR-10 across 10
+                      simulated clients.
+                    </li>
+                    <li>
+                      <strong>Centralized baseline.</strong> Compared federated CNN training with
+                      centralized training to evaluate the trade-offs of learning across distributed
+                      clients.
+                    </li>
+                    <li>
+                      <strong>Data heterogeneity.</strong> Designed controlled experiments that
+                      varied client-level class imbalance, allowing the comparison to examine
+                      increasingly non-IID data distributions rather than assuming every client had
+                      similar training data.
+                    </li>
+                    <li>
+                      <strong>Regularization.</strong> Investigated FedProx’s proximal
+                      regularization and its effect on client drift and convergence, analyzing how
+                      local learning interacts with consistency across the global model.
+                    </li>
+                    <li>
+                      <strong>Results.</strong> Under highly non-IID data distributions, FedProx
+                      achieved 70% accuracy compared with 55% for FedAvg. This comparison reflects
+                      the reported experimental setting, rather than a universal advantage across
+                      all client distributions.
+                    </li>
+                    <li>
+                      <strong>Research output.</strong> Authored and presented a supervised research
+                      paper incorporating a literature review, theoretical analysis, and empirical
+                      evaluation.
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+            <article class="project-card compact" data-category="research" data-work="expressions">
+              <div class="card-heading">
+                <p class="eyebrow">McGill · Supervised research</p>
+                <span class="project-number">05</span>
+              </div>
+              <h3>Expression recognition</h3>
+              <div class="project-metric"><strong>5</strong><span>input representations</span></div>
+              <p class="card-description">
+                Training Xception models and evaluating facial-expression classification.
+              </p>
+              <p class="stack">TensorFlow · AffectNet</p>
+              <details class="project-details">
+                <summary aria-label="Explore Expression recognition">
+                  Explore this work <span aria-hidden="true">↗</span>
+                </summary>
+                <div class="project-body">
+                  <p class="eyebrow">McGill University · Professor Faten M’hiri · Summer 2025</p>
+                  <h2>Expression recognition</h2>
+                  <ul>
+                    <li>
+                      <strong>Research focus.</strong> Investigated facial-expression recognition in
+                      the context of non-invasive Alzheimer’s screening, comparing how different
+                      image representations support expression classification.
+                    </li>
+                    <li>
+                      <strong>Model training.</strong> Trained Xception models from scratch on
+                      AffectNet using TensorFlow.
+                    </li>
+                    <li>
+                      <strong>Feature pipelines.</strong> Developed and compared five
+                      facial-expression classification pipelines using raw pixels, grayscale images,
+                      histogram of oriented gradients (HOG), local binary patterns (LBP), and facial
+                      action units.
+                    </li>
+                    <li>
+                      <strong>Experimental comparison.</strong> Evaluated the alternative input
+                      representations under a common experimental protocol to compare their
+                      facial-expression classification performance.
+                    </li>
+                    <li>
+                      <strong>Results.</strong> Achieved approximately 90% held-out
+                      facial-expression classification accuracy with raw pixels. This metric
+                      measures expression recognition, not Alzheimer’s diagnostic accuracy.
+                    </li>
+                    <li>
+                      <strong>Research output.</strong> Authored and presented a supervised research
+                      paper with a literature review, theoretical analysis, and empirical
+                      evaluation.
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+          </div>
         </div>
       </section>
 

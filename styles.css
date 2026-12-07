@@ -954,3 +954,212 @@ dialog::backdrop {
 .quiz-section {
   background: var(--wash);
 }
+
+/* Category selection promotes cards rather than hiding the other work. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.work-filters {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--wash);
+}
+.work-filters[hidden] {
+  display: none;
+}
+.work-filters button {
+  border: 0;
+  border-radius: 5px;
+  padding: 10px 17px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.work-filters button:hover {
+  color: var(--ink);
+  background: #d9e1ca;
+}
+.work-filters button[aria-pressed='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+.work {
+  overflow-anchor: none;
+}
+.work-grid-frame {
+  position: relative;
+}
+.work .project-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.work .featured {
+  grid-column: span 6;
+  min-height: 430px;
+}
+.work .compact {
+  grid-column: span 4;
+  min-height: 315px;
+  padding: 23px;
+}
+.work .compact h3 {
+  font-size: 21px;
+  min-height: 52px;
+}
+.work .compact .visual {
+  display: none;
+}
+.card-small-metric {
+  display: none;
+}
+.work .compact .card-small-metric {
+  display: block;
+  margin: 8px 0 20px;
+}
+.card-small-metric strong {
+  display: block;
+  font-size: 35px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  line-height: 1.2;
+}
+.card-small-metric span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.work .featured .project-metric {
+  margin: 10px 0 25px;
+}
+.work .featured .project-metric strong {
+  font-size: 64px;
+}
+.work .featured .stack {
+  margin-top: auto;
+}
+.work .featured .project-details,
+.work .featured .project-page-link {
+  margin-top: 0;
+}
+.work .compact .project-metric {
+  margin: 8px 0 20px;
+}
+.work .compact .project-metric strong {
+  font-size: 35px;
+}
+.work .project-card.is-moving {
+  transform-origin: top left;
+  transition: none;
+  z-index: 2;
+  will-change: transform;
+}
+.work .project-card.is-moving:hover {
+  transform: none;
+}
+
+/* Experience has one wide feature and four supporting cards below it. */
+.project-grid[data-active-category='experience'] > .featured {
+  grid-column: 1 / -1;
+  min-height: 330px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 40px;
+  grid-template-areas: 'heading visual' 'title visual' 'description visual' 'stack visual' 'action action';
+}
+.project-grid[data-active-category='experience'] > .featured .card-heading {
+  grid-area: heading;
+}
+.project-grid[data-active-category='experience'] > .featured > h3 {
+  grid-area: title;
+  min-height: 0;
+}
+.project-grid[data-active-category='experience'] > .featured > .card-description {
+  grid-area: description;
+  min-height: 0;
+}
+.project-grid[data-active-category='experience'] > .featured > .visual {
+  grid-area: visual;
+  margin: 0 0 20px;
+}
+.project-grid[data-active-category='experience'] > .featured > .stack {
+  grid-area: stack;
+}
+.project-grid[data-active-category='experience'] > .featured > .project-details {
+  grid-area: action;
+}
+.project-grid[data-active-category='experience'] > .compact {
+  grid-column: span 3;
+  padding: 20px;
+}
+.project-grid[data-active-category='experience'] > .compact h3 {
+  font-size: 19px;
+}
+.project-grid[data-active-category='experience'] > .compact .card-description {
+  font-size: 12px;
+}
+.project-grid[data-active-category='experience'] > .compact .card-heading .eyebrow {
+  font-size: 8px;
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .project-grid[data-active-category='experience'] > .compact {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 760px) {
+  .work .section-heading {
+    padding-block: 22px;
+  }
+  .work-filters {
+    width: 100%;
+  }
+  .work-filters button {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+  .work .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work .featured,
+  .work .compact,
+  .project-grid[data-active-category='experience'] > .featured,
+  .project-grid[data-active-category='experience'] > .compact {
+    grid-column: 1;
+    min-height: 0;
+    padding: 23px;
+    display: flex;
+  }
+  .work .featured h3,
+  .work .compact h3,
+  .project-grid[data-active-category='experience'] > .compact h3 {
+    min-height: 0;
+    font-size: 25px;
+  }
+  .work .featured .project-metric strong {
+    font-size: 48px;
+  }
+  .project-grid[data-active-category='experience'] > .compact .card-description {
+    font-size: 13px;
+  }
+}
+/* Without JS the default project-first layout and all overview links still work. */
+.work:not(.work-ready) #work-title {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  overflow: visible;
+}
