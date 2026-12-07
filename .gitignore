@@ -41,6 +41,8 @@ playwright-report/
 test-results/
 
 # Keep only the two published downloads in the resume folder
-/resumes/*
-!/resumes/Palmer_Zukerman_Schure_ML.pdf
-!/resumes/Palmer_Zukerman_Schure_SWE.pdf
+/resumes/**
+!/resumes/ML Resume/
+!/resumes/ML Resume/Palmer_Zukerman_Schure_Resume.pdf
+!/resumes/SWE Resume/
+!/resumes/SWE Resume/Palmer_Zukerman_Schure_Resume.pdf
