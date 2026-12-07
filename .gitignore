@@ -1,3 +1,46 @@
-/mockups
+# Local planning and design files
+/mockups/
 /CONTEXT.md
+
+# OS metadata
 .DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+Thumbs.db
+Desktop.ini
+
+# Editors and temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+*.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+
+# Dependencies, caches and test output
+node_modules/
+.cache/
+.parcel-cache/
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Keep only the two published downloads in the resume folder
+/resumes/*
+!/resumes/Palmer_Zukerman_Schure_ML.pdf
+!/resumes/Palmer_Zukerman_Schure_SWE.pdf
