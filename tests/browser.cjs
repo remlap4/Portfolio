@@ -149,7 +149,7 @@ const base = process.env.PORTFOLIO_URL || "http://127.0.0.1:8000/";
   await nojs.getByRole("link", { name: "Making sense of NBA odds" }).click();
   assert.ok(
     await nojs
-      .getByRole("heading", { name: "The question", exact: true })
+      .getByRole("heading", { name: "The setting: one game, different prices", exact: true })
       .isVisible(),
   );
   assert.deepEqual(errors, []);

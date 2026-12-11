@@ -38,64 +38,200 @@
    </div></details>
   </div>
  </header>
- <main id="main" class="content" tabindex="-1"><article class="case-study"><p class="eyebrow">Personal project · May 2025 – present</p><h1>Making sense of NBA odds</h1><p class="page-intro">Four sportsbooks can give you four different prices for the same game. I built a pipeline to collect those odds and see what I could learn from the differences.</p><div class="card-tags"><span>Python</span><span>SQLite</span><span>Probability</span></div><section class="case-block">
-  <h2>The question</h2>
+ <main id="main" class="content" tabindex="-1"><article class="case-study"><p class="eyebrow">Personal project · May 2025 – present</p><h1>Making sense of NBA odds</h1><p class="page-intro">Four sportsbooks can give you four different prices for the same game. I built a pipeline to collect those odds and see what I could learn from the differences.</p><div class="card-tags"><span>Python</span><span>SQLite</span><span>Probability</span></div><a class="text-link" href="https://github.com/remlap4/Bringing_Down_the_House">View repository ↗</a>
+
+<section class="case-block" aria-labelledby="setting">
+  <h2 id="setting">The setting: one game, different prices</h2>
   <p>
-    Sportsbooks don't always agree on the price of a bet. I wanted to see
-    whether combining information from several books could give me better
-    probability estimates than taking any one price at face value.
+    A sportsbook's odds are a price, but they also imply a probability. Decimal
+    odds of 2.00, for example, imply a 50% chance of winning before accounting
+    for the bookmaker's margin. When several books price the same outcome
+    differently, they are offering different answers to the same question.
+  </p>
+  <p>
+    Retail betting markets can contain inefficiencies because prices reflect
+    more than the underlying chance of an outcome. Books serve different
+    customers, manage their own exposure, and don't necessarily react to new
+    information at the same time. A popular team or a slow-moving line can
+    therefore create a gap between an offered price and a better estimate of
+    its probability.
+  </p>
+  <p>
+    A disagreement alone doesn't tell me which price is wrong. My question was
+    whether information from several sportsbooks could produce a stronger
+    probability estimate, and whether that estimate could identify mispriced
+    NBA moneylines: bets on which team wins a game.
   </p>
 </section>
-<section class="case-block">
-  <h2>Getting the data into shape</h2>
+
+<section class="case-block" aria-labelledby="how-it-works">
+  <h2 id="how-it-works">How it works</h2>
+  <figure class="odds-pipeline" aria-labelledby="pipeline-caption">
+    <figcaption id="pipeline-caption">From sportsbook prices to evaluated predictions</figcaption>
+    <ol role="list">
+      <li>
+        <a href="#scraping" aria-label="Scrape and store: jump to collecting the odds">
+        <span class="pipeline-step">01</span>
+        <strong>Scrape &amp; store</strong>
+        <span>Collect pregame odds snapshots in Python and store them in SQLite.</span>
+        </a>
+        <span class="pipeline-arrow" aria-hidden="true">→</span>
+      </li>
+      <li>
+        <a href="#matching" aria-label="Match and clean: jump to matching the markets">
+        <span class="pipeline-step">02</span>
+        <strong>Match &amp; clean</strong>
+        <span>Align events, markets, and outcomes. Set ambiguous records aside.</span>
+        </a>
+        <span class="pipeline-arrow" aria-hidden="true">→</span>
+      </li>
+      <li>
+        <a href="#probabilities" aria-label="Estimate probabilities: jump to probability estimation">
+        <span class="pipeline-step">03</span>
+        <strong>Estimate probabilities</strong>
+        <span>Remove bookmaker margins, then compare individual books and weighted ensembles.</span>
+        </a>
+        <span class="pipeline-arrow" aria-hidden="true">→</span>
+      </li>
+      <li>
+        <a href="#results" aria-label="Evaluate: jump to results">
+        <span class="pipeline-step">04</span>
+        <strong>Evaluate</strong>
+        <span>Test predictions on later games and track closing-line value for paper selections.</span>
+        </a>
+      </li>
+    </ol>
+  </figure>
+  <section class="odds-stage" aria-labelledby="scraping">
+  <h3 id="scraping" class="odds-anchor" tabindex="-1">Collecting the odds</h3>
   <p>
-    I built a Python and SQLite pipeline that collected roughly 3 million
-    pregame odds snapshots across four sportsbooks and about 1,200 NBA games.
-    The first challenge was making sure I was comparing the same game and market
-    across each source.
+    I built a Python scraping pipeline with SQLite storage to collect pregame
+    odds from four sportsbooks. The dataset grew to roughly 3 million odds
+    snapshots across about 1,200 NBA games. Repeated observations let me study
+    prices as they changed in the lead-up to a game.
+  </p>
+  </section>
+  <section class="odds-stage" aria-labelledby="matching">
+  <h3 id="matching" class="odds-anchor" tabindex="-1">Matching the markets</h3>
+  <p>
+    Before comparing prices, I needed to know that they referred to the same
+    event and market. The pipeline matched those across the different sources
+    and automatically set ambiguous records aside. That matching step was
+    essential: a difference between unrelated markets would look like an
+    opportunity in the data without representing one in practice.
+  </p>
+
+  <figure class="odds-technical">
+    <figcaption><strong>Match the team, not its position on the page</strong>
+      An illustrative example with synthetic records. Both listings use
+      the same scheduled start: 18 November 2026, 00:00 UTC.</figcaption>
+    <table>
+      <thead><tr><th scope="col">Source</th><th scope="col">Displayed participants</th><th scope="col">Resolved team IDs</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">DraftKings</th><td>LA Clippers · LA Lakers</td><td><code>LAC · LAL</code></td></tr>
+        <tr><th scope="row">Pinnacle</th><td>Los Angeles Lakers · Los Angeles Clippers</td><td><code>LAL · LAC</code></td></tr>
+        <tr><th scope="row">Unknown alias</th><td>Los Angeles Laker</td><td>Unresolved; comparison rejected</td></tr>
+      </tbody>
+    </table>
+    <p>Known aliases resolve to stable IDs, so prices stay attached to the right
+      team when display order changes. Near-matching names aren't guessed.
+      Event identity alone is not enough: market and settlement rules must also
+      agree before two quotes are comparable.</p>
+    <a href="https://github.com/remlap4/Bringing_Down_the_House/blob/ec23eec3f7098d9810bdf527e5f520d42d591ed6/test_matching.py">View the matching tests ↗</a>
+  </figure>
+
+  </section>
+  <section class="odds-stage" aria-labelledby="probabilities">
+  <h3 id="probabilities" class="odds-anchor" tabindex="-1">Turning prices into probability estimates</h3>
+  <p>
+    The analysis pipeline started by converting odds into implied probabilities.
+    Since a bookmaker builds a margin into its prices, those probabilities
+    aren't directly comparable to fair estimates. I built a de-vigged estimator
+    to account for that margin before combining information across books.
   </p>
   <p>
-    I matched events and markets across the books and automatically set aside
-    ambiguous records. If I couldn't confidently identify a match, it didn't
-    belong in the comparison.
+    I compared individual sharp sportsbooks—books used as a reference for
+    informative prices—with ensembles that combined several sources. I varied
+    both the books included and their weights to test whether combining their
+    information improved the estimates.
   </p>
+  <p>
+    I then compared those estimates with retail prices to identify potential
+    value. Evaluation used games that came later than the data used to develop
+    the approach, testing how the estimates held up on future outcomes. I also
+    tracked paper selections to see how the chosen prices compared with the
+    closing line near the start of each game.
+  </p>
+  <figure class="odds-technical">
+    <figcaption><strong>From reference odds to estimated value</strong>
+      A simplified example using one reference book to show the calculation;
+      validation and reporting omitted for readability.</figcaption>
+    <pre tabindex="0" aria-label="Python probability and expected value calculation"><code># Reference prices keyed by canonical team ID.
+implied = {
+    team: 1 / odds
+    for team, odds in reference_odds.items()
+}
+total = sum(implied.values())
+
+# Proportionally remove the reference book's margin.
+probability = implied[team_id] / total
+ev = probability * offered_odds - 1</code></pre>
+    <p>For illustrative reference odds of 1.80 and 2.10, the implied
+      probabilities sum to 103.17%. Normalising gives the first team an
+      estimated 53.85% chance. At an offered price of 1.95, that produces
+      an estimated return of 5% per unit staked. This is a model estimate,
+      not an observed return.</p>
+    <p>This illustrates the step from a probability estimate to an offered
+      price. Comparing quotes also requires checking that they are recent,
+      refer to the same market, and use compatible settlement rules.</p>
+    <a href="https://github.com/remlap4/Bringing_Down_the_House/blob/ec23eec3f7098d9810bdf527e5f520d42d591ed6/moneyline_ev.py">View the source calculation ↗</a>
+  </figure>
+  <details class="odds-method">
+    <summary>A closer look at evaluation</summary>
+    <p>In the linked implementation, a declared time cutoff separates tuning
+      and holdout data. All signals
+      for one game stay together, and games spanning the boundary are excluded.
+      Decisions use only observations available at the decision time.</p>
+    <p>Brier score is the mean of <code>(probability − outcome)²</code> over
+      wins and losses. The closing-price comparison is
+      <code>entry odds / closing odds − 1</code>, using the latest eligible
+      reference observation within five minutes before the scheduled start.
+      Missing or ambiguous closes are recorded rather than filled in.</p>
+    <p><small>Source note: the linked code is an earlier implementation, used
+      here to illustrate the mechanics rather than reproduce the full project's
+      ensemble evaluation.</small></p>
+    <a href="https://github.com/remlap4/Bringing_Down_the_House/blob/ec23eec3f7098d9810bdf527e5f520d42d591ed6/paper_evaluation.py">View paper evaluation ↗</a>
+    · <a href="https://github.com/remlap4/Bringing_Down_the_House/blob/ec23eec3f7098d9810bdf527e5f520d42d591ed6/paper_ledger.py">Closing-reference selection ↗</a>
+  </details>
+  </section>
 </section>
-<section class="case-block">
-  <h2>From prices to probabilities</h2>
-  <p>
-    Bookmaker prices include a margin, so I built a de-vigged estimator to
-    account for it. I then compared individual sharp sportsbooks with ensembles,
-    changing which books were included and how much weight each received.
-  </p>
-  <p>
-    I used the resulting probability estimates to look for differences in retail
-    prices, evaluating the predictions on games that came later rather than the
-    data used to develop the approach.
-  </p>
-</section>
-<div class="result-grid">
-  <div>
-    <strong>3.8% lower</strong
-    ><span
-      >Brier score than retail consensus across 1,000 forward-evaluated
-      moneyline predictions</span
-    >
+
+<section class="case-block odds-stage" aria-labelledby="results">
+  <h2 id="results" class="odds-anchor" tabindex="-1">Results</h2>
+  <div class="result-grid">
+    <div>
+      <strong>3.8% lower</strong>
+      <span>Brier score than retail consensus across 1,000 forward-evaluated
+        moneyline predictions</span>
+    </div>
+    <div>
+      <strong>+1.4%</strong>
+      <span>Average closing-line value across 800 paper selections over
+        12 weeks</span>
+    </div>
   </div>
-  <div>
-    <strong>+1.4%</strong
-    ><span
-      >Average closing-line value across 800 paper selections over 12
-      weeks</span
-    >
-  </div>
-</div>
-<section class="case-block">
-  <h2>What those numbers mean</h2>
   <p>
-    The Brier score measures how good the probability estimates were.
-    Closing-line value compares the selected prices with the prices available
-    near the start of the game. These were paper selections, so the second
-    figure isn't a claim of money made betting.
+    The Brier score measures the squared difference between predicted
+    probabilities and actual outcomes; lower is better. The reduction relative
+    to retail consensus suggests that the pipeline extracted useful information
+    from the differences between sportsbooks.
+  </p>
+  <p>
+    Positive closing-line value means the paper selections secured better prices
+    on average than were available at the close. That provides a second way to
+    assess the selections alongside prediction accuracy. These were paper
+    selections, not realised betting returns, and neither metric establishes
+    that the approach would remain profitable in live use.
   </p>
 </section>
 <a class="text-link" href="../../work/">← Back to all work</a></article></main>

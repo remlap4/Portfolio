@@ -116,6 +116,70 @@ if (filters) {
   addEventListener("popstate", filterWork);
   filterWork();
 }
+// Keep pipeline navigation visibly on-page, with a short, fixed-duration scroll.
+const pipeline = document.querySelector(".odds-pipeline");
+if (pipeline) {
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let scrollFrame = 0;
+  let highlightedSection = null;
+  let highlightTimer = 0;
+  function clearSectionHighlight() {
+    clearTimeout(highlightTimer);
+    highlightedSection?.classList.remove("pipeline-arrival");
+    highlightedSection = null;
+  }
+  function highlightSection(target) {
+    clearSectionHighlight();
+    highlightedSection = target.closest(".odds-stage");
+    if (!highlightedSection) return;
+    highlightedSection.classList.add("pipeline-arrival");
+  }
+  function stopPipelineScroll() {
+    if (scrollFrame) clearSectionHighlight();
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+  }
+  pipeline.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey) return;
+    const target = document.querySelector(link.hash);
+    if (!target) return;
+    stopPipelineScroll();
+    clearSectionHighlight();
+    event.preventDefault();
+    const start = window.scrollY;
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const end = Math.max(0, Math.min(
+      start + target.getBoundingClientRect().top - margin - padding,
+      root.scrollHeight - window.innerHeight,
+    ));
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    target.focus({ preventScroll: true });
+    // Show the destination tint immediately; removing it starts the CSS fade.
+    highlightSection(target);
+    if (reducedMotion.matches) {
+      window.scrollTo({ top: end, behavior: "instant" });
+      // Keep an observable static cue when scrolling and fading are disabled.
+      highlightTimer = setTimeout(clearSectionHighlight, 1000);
+      return;
+    }
+    const started = performance.now();
+    function animate(now) {
+      const progress = Math.min((now - started) / 350, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      window.scrollTo({ top: start + (end - start) * eased, behavior: "instant" });
+      scrollFrame = progress < 1 ? requestAnimationFrame(animate) : 0;
+      if (progress === 1) clearSectionHighlight();
+    }
+    scrollFrame = requestAnimationFrame(animate);
+  });
+  // Let manual scrolling, history navigation, or a new preference take over.
+  for (const type of ["wheel", "touchstart", "keydown", "popstate", "hashchange"])
+    window.addEventListener(type, stopPipelineScroll, { passive: true });
+  reducedMotion.addEventListener("change", stopPipelineScroll);
+}
 // Preserve old bookmarks from the former one-page portfolio.
 if (
   document.body.classList.contains("home-page") &&
