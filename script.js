@@ -1,187 +1,174 @@
-'use strict';
-
-// Project overviews
-// Enhance the native details with a dialog; without JS, they expand inline.
-const projectDialog = document.querySelector('#project-dialog');
-const dialogContent = document.querySelector('#dialog-content');
-if (typeof projectDialog.showModal === 'function') {
-  document.querySelectorAll('.project-details').forEach((details) => {
-    details.querySelector('summary').addEventListener('click', (event) => {
-      event.preventDefault();
-      // Copy rather than move the overview so the original card stays intact.
-      const content = details.querySelector('.project-body').cloneNode(true);
-      content.querySelector('h2').id = 'dialog-title';
-      dialogContent.replaceChildren(content);
-      projectDialog.showModal();
-      projectDialog.scrollTop = 0;
-      document.body.classList.add('modal-open');
-    });
-  });
-  document.querySelector('.close-dialog').addEventListener('click', () => projectDialog.close());
-  projectDialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
-  projectDialog.addEventListener('click', (event) => {
-    // Backdrop clicks target the dialog too. Only close outside its bounds.
-    const rect = projectDialog.getBoundingClientRect();
-    if (
-      event.target === projectDialog &&
-      (event.clientX < rect.left ||
-        event.clientX > rect.right ||
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom)
-    )
-      projectDialog.close();
-  });
+"use strict";
+const root = document.documentElement;
+const themeButton = document.querySelector(".theme-toggle");
+function updateThemeButton() {
+  const dark = root.dataset.theme === "dark";
+  themeButton.setAttribute(
+    "aria-label",
+    `Switch to ${dark ? "light" : "dark"} mode`,
+  );
+  themeButton.querySelector(".theme-label").textContent = dark
+    ? "Light"
+    : "Dark";
+  themeButton.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
 }
-
-// Resume dropdown: close on outside clicks or Escape.
-const resumeMenu = document.querySelector('.resume-menu');
-document.addEventListener('click', (event) => {
-  if (!resumeMenu.contains(event.target)) resumeMenu.open = false;
+if (themeButton) {
+  themeButton.hidden = false;
+  updateThemeButton();
+  themeButton.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem("portfolio-theme", root.dataset.theme);
+    } catch {}
+    updateThemeButton();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener(
+    "change",
+    (event) => {
+      let saved;
+      try {
+        saved = localStorage.getItem("portfolio-theme");
+      } catch {}
+      if (saved === "light" || saved === "dark") return;
+      root.dataset.theme = event.matches ? "dark" : "light";
+      updateThemeButton();
+    },
+  );
+}
+const resumeMenu = document.querySelector(".resume-menu");
+const mobileMenu = document.querySelector(".mobile-menu");
+const sidebar = document.querySelector(".sidebar");
+function closeMenu(returnFocus = false) {
+  root.classList.remove("menu-open");
+  sidebar?.style.removeProperty("top");
+  mobileMenu?.setAttribute("aria-expanded", "false");
+  if (returnFocus) mobileMenu?.focus();
+}
+if (mobileMenu) {
+  root.classList.add("has-menu");
+  mobileMenu.hidden = false;
+  mobileMenu.addEventListener("click", () => {
+    const open = root.classList.toggle("menu-open");
+    mobileMenu.setAttribute("aria-expanded", String(open));
+    if (open) {
+      resumeMenu.open = false;
+      sidebar.style.top = `${document.querySelector(".topbar").getBoundingClientRect().bottom}px`;
+    } else sidebar.style.removeProperty("top");
+  });
+  matchMedia("(max-width: 760px)").addEventListener("change", () =>
+    closeMenu(),
+  );
+}
+document.addEventListener("click", (event) => {
+  if (resumeMenu && !resumeMenu.contains(event.target)) resumeMenu.open = false;
+  if (!sidebar?.contains(event.target) && !mobileMenu?.contains(event.target))
+    closeMenu();
 });
-resumeMenu.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
+document.addEventListener("focusin", (event) => {
+  if (
+    root.classList.contains("menu-open") &&
+    !sidebar.contains(event.target) &&
+    !mobileMenu.contains(event.target)
+  )
+    closeMenu();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (resumeMenu?.open) {
     resumeMenu.open = false;
-    resumeMenu.querySelector('summary').focus();
+    resumeMenu.querySelector("summary").focus();
   }
+  if (root.classList.contains("menu-open")) closeMenu(true);
 });
-
-// Quiz content. `correct` is the zero-based index in the answers array.
-const questionBank = [
-  {
-    question: 'Which method performed better in my reported highly non-IID experiment?',
-    answers: ['FedAvg', 'FedProx', 'They tied'],
-    correct: 1,
-    explanation:
-      'FedProx reached 70% accuracy compared with 55% for FedAvg in that experimental setting.',
-  },
-  {
-    question: 'Why can retail sportsbook odds differ from the true probabilities?',
-    answers: [
-      'Any difference must be a pricing mistake',
-      'Maximizing profit doesn’t always mean offering the most accurate odds',
-      'Odds reflect only how much money has been bet on each side',
-    ],
-    correct: 1,
-    explanation:
-      'Sportsbooks price for profit, accounting for customer betting behavior and their exposure—not just outcome probabilities.',
-  },
-  {
-    question:
-      'Why compare raw pixels with HOG, LBP, and facial action units in my expression-recognition research?',
-    answers: [
-      'To investigate how the choice of input representation affects classification performance',
-      'To establish that more preprocessing always improves accuracy',
-      'To show that expression recognition and Alzheimer’s diagnosis are equivalent',
-    ],
-    correct: 0,
-    explanation:
-      'I compared input representations under a common experimental protocol to evaluate their effect on facial-expression classification. More preprocessing is not necessarily better.',
-  },
-  {
-    question:
-      'Why did my fault-risk system consider how connections were linked, rather than evaluating each connection in isolation?',
-    answers: [
-      'Connections sharing infrastructure always fail at the same time',
-      'Network structure makes historical measurements unnecessary',
-      'Several degrading connections may point to a shared upstream fault',
-    ],
-    correct: 2,
-    explanation:
-      'Network-topology features helped identify shared upstream problems alongside measurements and change-detection signals.',
-  },
-  {
-    question:
-      'Why did I test my optimized matching engine against a separate, simpler reference engine?',
-    answers: [
-      'Both engines should process commands at the same speed',
-      'Faster processing isn’t useful if an optimization changes which orders execute',
-      'Matching results prove the optimized engine has no possible bugs',
-    ],
-    correct: 1,
-    explanation:
-      'Randomized differential testing compared behavior against an independent implementation, helping catch correctness errors that benchmarks alone wouldn’t reveal.',
-  },
-];
-const quizContent = document.querySelector('#quiz-content');
-let questions = [];
-let current = 0;
-let score = 0;
-
-// Include all questions, shuffling their order for each attempt.
-function startQuiz(focus = false) {
-  questions = [...questionBank];
-  for (let i = questions.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [questions[i], questions[j]] = [questions[j], questions[i]];
-  }
-  current = 0;
-  score = 0;
-  renderQuestion(focus);
-}
-
-function renderQuestion(focus) {
-  const q = questions[current];
-  quizContent.innerHTML = `
-    <p class="progress"></p>
-    <h3 tabindex="-1" id="question-title"></h3>
-    <div class="answers" role="group" aria-labelledby="question-title"></div>
-    <p class="feedback" role="status"></p>
-  `;
-  quizContent.querySelector('.progress').textContent =
-    `Question ${current + 1} of ${questions.length}`;
-  const title = quizContent.querySelector('h3');
-  title.textContent = q.question;
-  // Prevent repeated clicks from counting the same question more than once.
-  let answered = false;
-  q.answers.forEach((answer, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'answer';
-    button.textContent = answer;
-    button.addEventListener('click', () => {
-      if (answered) return;
-      answered = true;
-      if (index === q.correct) score++;
-      quizContent.querySelectorAll('.answer').forEach((option, i) => {
-        option.disabled = true;
-        if (i === q.correct) option.classList.add('correct');
-      });
-      if (index !== q.correct) button.classList.add('incorrect');
-      quizContent.querySelector('.feedback').textContent =
-        `${index === q.correct ? 'Exactly! ' : 'Not quite. '}${q.explanation}`;
-      const next = document.createElement('button');
-      next.type = 'button';
-      next.className = 'quiz-next';
-      next.textContent = current === questions.length - 1 ? 'See my score →' : 'Next question →';
-      next.addEventListener('click', () => {
-        current++;
-        if (current < questions.length) renderQuestion(true);
-        else finishQuiz();
-      });
-      quizContent.append(next);
-      // Keep keyboard users on an enabled control after answers are locked.
-      next.focus({ preventScroll: true });
+const filters = document.querySelector(".work-filters");
+if (filters) {
+  filters.hidden = false;
+  const buttons = [...filters.querySelectorAll("button")];
+  const cards = [...document.querySelectorAll(".work-card")];
+  function filterWork() {
+    const requested = new URLSearchParams(location.search).get("category");
+    const category = buttons.some(
+      (button) => button.dataset.filter === requested,
+    )
+      ? requested
+      : "all";
+    buttons.forEach((button) =>
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.filter === category),
+      ),
+    );
+    cards.forEach((card) => {
+      card.hidden = category !== "all" && card.dataset.category !== category;
     });
-    quizContent.querySelector('.answers').append(button);
+    document.querySelector("#filter-status").textContent =
+      `Showing ${cards.filter((card) => !card.hidden).length} items.`;
+  }
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      const url = new URL(location.href);
+      if (button.dataset.filter === "all") url.searchParams.delete("category");
+      else url.searchParams.set("category", button.dataset.filter);
+      history.pushState(null, "", url);
+      filterWork();
+    }),
+  );
+  addEventListener("popstate", filterWork);
+  filterWork();
+}
+// Preserve old bookmarks from the former one-page portfolio.
+if (
+  document.body.classList.contains("home-page") &&
+  ["#work", "#about", "#quiz"].includes(location.hash)
+) {
+  location.replace(new URL(`${location.hash.slice(1)}/`, location.href));
+}
+// The arrows are static. Recalculate their endpoints only when the layout changes.
+const stage = document.querySelector(".home-stage");
+if (stage) {
+  const resumeNote = document.querySelector(".resume-note");
+  resumeNote.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    resumeMenu.open = true;
+    resumeMenu.querySelector("summary").focus();
   });
-  if (focus) title.focus({ preventScroll: true });
+  function placeArrows() {
+    if (innerWidth <= 1200) return;
+    stage.classList.add("arrows-ready");
+    const frame = stage.getBoundingClientRect();
+    const title = document.querySelector("#home-title").getBoundingClientRect();
+    const resume = resumeMenu.getBoundingClientRect();
+    const work = document.querySelector("#nav-work").getBoundingClientRect();
+    const x = title.right - frame.left - 30;
+    const y = title.bottom - frame.top + 18;
+    const rx = resume.left - frame.left + resume.width / 2;
+    const ry = resume.bottom - frame.top + 12;
+    document
+      .querySelector("#resume-arrow")
+      .setAttribute(
+        "d",
+        `M ${x} ${y} C ${x + 135} ${y + 25}, ${rx + 10} ${y - 30}, ${rx} ${ry}`,
+      );
+    const sx = title.left - frame.left + 45;
+    const sy =
+      document.querySelector(".home-meta").getBoundingClientRect().bottom -
+      frame.top +
+      65;
+    const wx = work.right - frame.left + 10;
+    const wy = work.top - frame.top + work.height / 2;
+    document
+      .querySelector("#work-arrow")
+      .setAttribute(
+        "d",
+        `M ${sx} ${sy} C ${sx - 150} ${sy + 20}, ${wx + 100} ${wy}, ${wx} ${wy}`,
+      );
+    resumeNote.style.left = `${x + 42}px`;
+    resumeNote.style.top = `${Math.max(ry + 50, y - 120)}px`;
+    const workNote = document.querySelector(".work-note");
+    workNote.style.left = `${sx + 20}px`;
+    workNote.style.top = `${sy - 18}px`;
+  }
+  document.fonts.ready.then(placeArrows);
+  new ResizeObserver(placeArrows).observe(stage);
 }
-
-function finishQuiz() {
-  quizContent.innerHTML = `
-    <p class="progress">All done</p>
-    <h3 tabindex="-1"></h3>
-    <p class="feedback"></p>
-    <button type="button" class="quiz-restart">Try again ↻</button>
-  `;
-  quizContent.querySelector('h3').textContent =
-    `${score} / ${questions.length} — thanks for taking a look.`;
-  quizContent.querySelector('.feedback').textContent =
-    score === questions.length
-      ? 'You’ve officially read more than the headings.'
-      : 'The project overviews have the details if you’re curious.';
-  quizContent.querySelector('.quiz-restart').addEventListener('click', () => startQuiz(true));
-  quizContent.querySelector('h3').focus({ preventScroll: true });
-}
-// Prepare the first round without opening the quiz or moving focus.
-startQuiz();

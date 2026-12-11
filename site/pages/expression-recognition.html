@@ -1,0 +1,52 @@
+<section class="case-block">
+  <h2>How should a model see a face?</h2>
+  <p>
+    For this summer 2025 research project with Professor Faten M’hiri at McGill,
+    I investigated facial-expression recognition in the context of non-invasive
+    Alzheimer's screening. My part focused on recognising expressions, not
+    diagnosing the disease.
+  </p>
+</section>
+<section class="case-block">
+  <h2>Five ways to describe the same image</h2>
+  <p>
+    I trained Xception models from scratch on AffectNet using TensorFlow. I
+    compared five input pipelines under a common experimental protocol:
+  </p>
+  <ul>
+    <li><strong>Raw pixels:</strong> the original image data.</li>
+    <li><strong>Grayscale:</strong> the image without colour information.</li>
+    <li>
+      <strong>Histogram of oriented gradients (HOG):</strong> patterns in edges
+      and their directions.
+    </li>
+    <li>
+      <strong>Local binary patterns (LBP):</strong> local texture features.
+    </li>
+    <li>
+      <strong>Facial action units:</strong> representations of facial muscle
+      movements.
+    </li>
+  </ul>
+</section>
+<div class="result-grid single">
+  <div>
+    <strong>~90%</strong
+    ><span
+      >Held-out facial-expression classification accuracy with raw pixels</span
+    >
+  </div>
+</div>
+<section class="case-block">
+  <h2>The result</h2>
+  <p>
+    Raw pixels worked well in this setup. More preprocessing wasn't
+    automatically better; the choice of representation needed to be tested
+    rather than assumed.
+  </p>
+  <p>
+    The accuracy above measures expression classification. It isn't a measure of
+    Alzheimer's diagnostic accuracy. I wrote and presented a supervised research
+    paper covering the related literature, theory, and experimental results.
+  </p>
+</section>

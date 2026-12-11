@@ -764,7 +764,7 @@ select {
 }
 .example-book {
   margin: 0;
-  background: #e9eff4;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 24px;
@@ -795,7 +795,7 @@ select {
 }
 .example-spread {
   margin: 12px 0;
-  border-block: 1px dashed #a4b5c7;
+  border-block: 1px dashed var(--strong-line);
   padding: 9px 0;
   font-size: 11px;
   color: var(--muted);
@@ -862,7 +862,7 @@ select {
   counter-reset: stages;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #e9eff4;
+  background: var(--surface);
 }
 .lifecycle li {
   padding: 24px;
@@ -887,7 +887,7 @@ select {
   grid-template-columns: 1fr auto 1fr auto 1fr;
   align-items: center;
   gap: 20px;
-  background: #e9eff4;
+  background: var(--surface);
   border: 1px solid var(--line);
   padding: 28px;
   border-radius: 8px;
@@ -926,10 +926,10 @@ td {
   vertical-align: top;
 }
 thead {
-  background: #dbe4ed;
+  background: var(--raised);
 }
 tbody {
-  background: #fffcf3;
+  background: var(--surface);
 }
 tbody th {
   font-weight: 600;
@@ -965,7 +965,7 @@ pre {
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
   padding: 25px;
-  background: #e9eff4;
+  background: var(--surface);
   border-radius: 8px;
   margin: 25px 0;
 }
@@ -1061,7 +1061,7 @@ pre {
 
 /* The replacement optimization leads; two smaller cards explain supporting choices. */
 .optimization-feature {
-  background: #e9eff4;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 3px solid var(--accent);
   border-radius: 8px;
@@ -1249,9 +1249,7 @@ pre {
 }
 
 /* Crisp section boundaries and square surfaces for the technical deep dive. */
-body {
-  --line: #a9b4bf;
-}
+
 .case-nav {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1320,13 +1318,13 @@ pre,
 .example-book,
 .architecture,
 .lifecycle {
-  background: #e3e9ef;
-  border-color: #8092a4;
+  background: var(--surface);
+  border-color: var(--strong-line);
 }
 .optimization-feature {
-  border: 1px solid #8092a4;
+  border: 1px solid var(--strong-line);
   border-top: 4px solid var(--accent);
-  background: #e3e9ef;
+  background: var(--surface);
 }
 .optimization-support article {
   border-top: 3px solid var(--ink);

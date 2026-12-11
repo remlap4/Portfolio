@@ -1,0 +1,1014 @@
+<section class="project-intro">
+  <p class="eyebrow">Independent project / Systems engineering</p>
+  <h1>Limit Order Book<br /><span>&amp; Matching Engine</span></h1>
+  <p class="intro">
+    I built a C++ matching engine to understand how orders become trades. Here’s
+    how it works, what I changed to make it faster, and a playground where you
+    can try the matching rules yourself.
+  </p>
+  <p class="project-stack">
+    C++20 <span> / </span> Ordered price maps <span> / </span> FIFO queues
+    <span> / </span> Differential testing
+  </p>
+  <div class="hero-links">
+    <a class="primary-link" href="#playground">Try the playground ↓</a>
+    <a href="https://github.com/remlap4/Order_Book">View C++ source ↗</a>
+  </div>
+</section>
+<nav class="case-nav" aria-label="On this page">
+  <a href="#primer">01 / Scenario</a
+  ><a href="#implementation">02 / Basic implementation</a
+  ><a href="#optimizations">03 / Optimizations</a
+  ><a href="#playground">04 / Playground</a>
+</nav>
+<section id="primer" class="case-section" aria-labelledby="primer-title">
+  <p class="eyebrow">01 / Scenario</p>
+  <h2 id="primer-title">How buyers and sellers meet</h2>
+  <p class="section-lede">
+    Imagine buyers and sellers submitting offers for the same asset. Some can
+    trade immediately; others must wait. An order book stores those waiting
+    offers, and a matching engine decides who trades, at what price, and for how
+    much.
+  </p>
+  <div class="primer-layout">
+    <div>
+      <p>
+        Each order specifies a side, a price limit and a quantity. A
+        <strong>bid</strong> is an offer to buy; an <strong>ask</strong> is an
+        offer to sell. The highest bid and lowest ask are the best available
+        prices. The gap between them is the <strong>spread</strong>.
+      </p>
+      <p>
+        A <strong>limit order</strong> sets the most a buyer will pay or the
+        least a seller will accept. Prices here use integer
+        <strong>ticks</strong>, the smallest allowed price increment. When a
+        buyer will pay at least a seller’s asking price, the orders
+        <strong>cross</strong>: the engine starts at the best eligible price,
+        then serves orders at that price in arrival order. This is
+        <strong>price-time priority</strong>. A waiting order is a
+        <strong>resting order</strong>; it sets the execution price.
+      </p>
+    </div>
+    <figure class="example-book">
+      <figcaption>A book before an incoming buy · prices in ticks</figcaption>
+      <div class="example-level ask">
+        <strong>Ask 100</strong><span>#1 · 5 units</span
+        ><span>#2 · 4 units</span>
+      </div>
+      <div class="example-spread">Spread: 1 tick</div>
+      <div class="example-level bid">
+        <strong>Bid 99</strong><span>#3 · 3 units</span>
+      </div>
+      <p>
+        Buy 7 at a limit of 101 → fill 5 from #1, then 2 from #2. Both trades
+        execute at
+        <strong>100</strong>, the resting price. #2 keeps its place with 2 units
+        left.
+      </p>
+    </figure>
+  </div>
+  <div id="scope" class="case-subsection">
+    <h3>Project scope and trading rules</h3>
+    <div class="two-column">
+      <article>
+        <h3>What it models</h3>
+        <p>
+          One asset, with limit orders that remain active until filled or
+          cancelled. Orders can fill partially, be cancelled, or be replaced
+          with a new price or quantity. The C++ repository adds deterministic
+          replay and a benchmark harness.
+        </p>
+        <p>
+          Replacement always resets priority in this project. IDs identify live
+          orders, not accounts, and can be reused after removal.
+        </p>
+      </article>
+      <article>
+        <h3>Where the boundary sits</h3>
+        <p>
+          Networking, live data, market orders, account balances and self-trade
+          prevention are outside this implementation. The browser simulation
+          generates synthetic order flow; it is not a market model.
+        </p>
+        <p>
+          The project focuses on the matching engine: applying the same rules
+          consistently to each incoming command.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+<section
+  id="implementation"
+  class="case-section"
+  aria-labelledby="implementation-title"
+>
+  <p class="eyebrow">02 / Basic implementation</p>
+  <h2 id="implementation-title">
+    Basic Implementation: Data Structures and Order Processing
+  </h2>
+  <p class="section-lede">
+    One thread owns the book. Ordered maps find prices, lists preserve arrival
+    order, and an ID index finds a specific resting order.
+  </p>
+  <div
+    class="architecture"
+    aria-label="Storage structure: price maps contain FIFO lists; an ID index points to list nodes"
+  >
+    <div>
+      <span class="eyebrow">Price maps</span>
+      <h3>Bids ↓ &nbsp; Asks ↑</h3>
+      <p>Best price at the edge.<br />One entry per occupied level.</p>
+    </div>
+    <span class="diagram-arrow" aria-hidden="true">→</span>
+    <div>
+      <span class="eyebrow">FIFO lists</span>
+      <h3>Oldest → newest</h3>
+      <p>Lists own resting orders.<br />Partial fills stay in place.</p>
+    </div>
+    <span class="diagram-arrow" aria-hidden="true">←</span>
+    <div>
+      <span class="eyebrow">Hash index</span>
+      <h3>ID → order handle</h3>
+      <p>
+        Side, price and a stable iterator.<br />Direct access to a list node.
+      </p>
+    </div>
+  </div>
+  <h3>Represent prices, arrival order and order IDs</h3>
+  <p>
+    The example’s two sell orders share one price level at 100. Its FIFO list
+    stores #1 before #2; the ID index points directly to each order.
+  </p>
+  <pre><code>// Selected storage declarations; supporting types omitted.
+struct PriceLevel {
+    Quantity total_quantity = 0;       // Cached quantity at this price.
+    std::list&lt;RestingOrder&gt; orders;    // Arrival order within the level.
+};
+std::map&lt;Price, PriceLevel&gt; bids, asks; // Sorted price levels.
+std::unordered_map&lt;OrderId, OrderHandle&gt; by_id; // Stable list iterators.</code></pre>
+  <details class="technical-details">
+    <summary>Storage ownership, lookup costs and tradeoffs</summary>
+    <div class="two-column">
+      <article>
+        <h3>Stable handles, explicit ownership</h3>
+        <p>
+          List iterators survive map insertions and ID-index rehashing. Removal
+          erases the ID handle before destroying the order and cleaning up an
+          empty level.
+        </p>
+        <p>
+          The tradeoff is allocation and pointer traversal. The baseline favors
+          straightforward ownership and testable behavior; pooled storage and
+          fewer lookups are optimization opportunities.
+        </p>
+      </article>
+      <div class="table-wrap">
+        <table>
+          <caption>
+            Baseline costs · P = occupied price levels
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Operation</th>
+              <th scope="col">Work involved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Best price</th>
+              <td>O(1)</td>
+            </tr>
+            <tr>
+              <th scope="row">Rest an order</th>
+              <td>O(log P) + expected O(1) indexing</td>
+            </tr>
+            <tr>
+              <th scope="row">Cancel</th>
+              <td>
+                Expected O(1) ID lookup + O(log P) level lookup + O(1) unlink
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Match</th>
+              <td>Visit each filled maker, then insert any remainder</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p>
+      The baseline uses standard containers and does not promise allocation-free
+      execution or rollback after allocation failure. Both price maps ascend;
+      bids are traversed in reverse to select the highest price.
+    </p>
+  </details>
+  <div class="source-links">
+    <a
+      href="https://github.com/remlap4/Order_Book/blob/23079eaed9f179cc3eb59433e9d33d5ead583a29/src/book_storage.hpp"
+      >C++ storage declarations ↗</a
+    >
+  </div>
+  <div id="lifecycle" class="case-subsection">
+    <h3>Process a command: validate, match, rest, return events</h3>
+    <ol class="lifecycle">
+      <li>
+        <strong>Validate</strong>
+        <p>Check fields, live IDs and capacity before changing the book.</p>
+      </li>
+      <li>
+        <strong>Match</strong>
+        <p>
+          Visit the best eligible price and consume the oldest resting order
+          first.
+        </p>
+      </li>
+      <li>
+        <strong>Rest</strong>
+        <p>Append any incoming remainder to the back of its price queue.</p>
+      </li>
+      <li>
+        <strong>Return events</strong>
+        <p>Return an acknowledgement followed by trades in execution order.</p>
+      </li>
+    </ol>
+    <div class="notes-grid">
+      <article>
+        <h3>Partial fills keep priority</h3>
+        <p>
+          A resting order keeps its queue position until its remaining quantity
+          reaches zero or it is removed.
+        </p>
+      </article>
+      <article>
+        <h3>Replacement starts fresh</h3>
+        <p>
+          Replacement retains ID and side, sets a new remaining quantity, and
+          resets priority—even for a size reduction. It can trade immediately.
+        </p>
+      </article>
+      <article>
+        <h3>Rejection preserves orders</h3>
+        <p>
+          An invalid replacement leaves the original intact. A rejection emits
+          one event; it changes neither quantities nor queue positions.
+        </p>
+      </article>
+    </div>
+    <p>
+      For the incoming buy of 7 at a limit of 101, the engine selects ask 100
+      and takes the front order. It fills 5 from #1, removes that exhausted
+      order, then fills 2 from #2. The incoming order is complete; #2 stays at
+      the front with 2 units left.
+    </p>
+    <pre><code>// Inside the matching loop, after selecting an eligible price level:
+auto&amp; maker = level.orders.front(); // Oldest resting order goes first.
+const auto filled = std::min(remaining, maker.quantity);
+events.push_back({impl_-&gt;next_sequence,
+    Trade{maker.id, add-&gt;id, price, filled}}); // Use the resting price.
+++impl_-&gt;next_sequence;
+remaining -= filled;
+maker.quantity -= filled;
+level.total_quantity -= filled;</code></pre>
+    <details class="technical-details">
+      <summary>Matching loop pseudocode and cleanup details</summary>
+      <pre><code>while incoming.remaining &gt; 0 and best_price_crosses(incoming):
+    maker = oldest_order_at_best_price()
+    filled = min(incoming.remaining, maker.remaining)
+    emit_trade(maker.price, filled)
+    reduce_both_quantities(filled)
+    remove_maker_if_empty()
+rest_remainder_at_back_of_queue()</code></pre>
+      <p>
+        The acknowledgement precedes trade events. Validation, ID maintenance
+        and empty-level cleanup surround this simplified loop.
+      </p>
+      <p>
+        A fully filled order is removed from the ID index before its list node
+        is destroyed. Empty price levels are removed; a partial fill keeps its
+        position.
+      </p>
+      <div class="source-links">
+        <a
+          href="https://github.com/remlap4/Order_Book/blob/23079eaed9f179cc3eb59433e9d33d5ead583a29/src/order_book.cpp#L99-L130"
+          >Full C++ matching loop ↗</a
+        >
+      </div>
+    </details>
+  </div>
+  <div id="correctness" class="case-subsection">
+    <h3>Verify matching rules and storage consistency</h3>
+    <p>
+      Correctness checks compare every command’s events and resulting book
+      against an independent, simpler implementation. This protects price-time
+      priority while storage changes underneath it.
+    </p>
+    <details class="technical-details">
+      <summary>Test cases, differential testing and invariants</summary>
+      <div class="notes-grid">
+        <article>
+          <h4>Literal edge cases</h4>
+          <p>
+            Hand-written cases cover FIFO, multi-level sweeps, partial fills,
+            cancellation, replacement and rejection. Expected trades anchor the
+            rules independently of the implementation.
+          </p>
+        </article>
+        <article>
+          <h4>An independent oracle</h4>
+          <p>
+            A deliberately simple arrival-ordered vector scans for matches. The
+            C++ tests compare exact events, individual orders, depth and best
+            prices after each command.
+          </p>
+        </article>
+        <article>
+          <h4>Storage invariants</h4>
+          <p>
+            Checks verify uncrossed prices, positive quantities, nonempty levels
+            and one valid ID handle per order. ASan and UBSan complement these
+            logical checks.
+          </p>
+        </article>
+      </div>
+      <div class="evidence-strip">
+        <div>
+          <strong>40,000</strong><span>generated C++ test commands</span>
+        </div>
+        <div>
+          <strong>8 fixed seeds</strong
+          ><span>repeatable differential runs</span>
+        </div>
+        <div>
+          <strong>12 CTest cases</strong
+          ><span
+            >passed for both revisions in Release and sanitizer builds</span
+          >
+        </div>
+      </div>
+      <p>
+        Generated tests compare state after every command; quantity accounting
+        and exact trade sequences check that fills neither create volume nor
+        skip queue priority. A failure reports its seed and failing input prefix
+        for replay.
+      </p>
+      <p class="small-note">
+        The browser model has its own tests for the C++ replay example, matching
+        rules, walkthroughs and bounded synthetic flow. It uses an array and
+        scans rather than the C++ storage structures.
+      </p>
+      <div class="source-links">
+        <a
+          href="https://github.com/remlap4/Order_Book/blob/f19e1043e87a50034381b3b35364c2a557aa5158/README.md"
+          >C++ test coverage and reproduction ↗</a
+        ><a
+          href="https://github.com/remlap4/Portfolio/tree/main/projects/order-book"
+          >Browser implementation and tests ↗</a
+        >
+      </div>
+    </details>
+  </div>
+</section>
+<section
+  id="optimizations"
+  class="case-section"
+  aria-labelledby="optimizations-title"
+>
+  <p class="eyebrow">03 / Optimizations</p>
+  <h2 id="optimizations-title">
+    Optimizations: What Changed and How Much Faster It Became
+  </h2>
+  <p class="section-lede">
+    The main optimization targets same-price replacement: reuse existing storage
+    while preserving the rule that every replacement loses queue priority.
+  </p>
+  <article class="optimization-feature" aria-labelledby="replacement-title">
+    <p class="eyebrow">Main highlight / Same-price replacement</p>
+    <h3 id="replacement-title">
+      Same-price replacement: reuse storage and reset queue priority
+    </h3>
+    <div
+      class="optimization-result"
+      aria-label="Measured same-price replacement throughput improvement"
+    >
+      <div><strong>2.90×</strong><span>replacement throughput</span></div>
+      <div>
+        <p><strong>8.67M → 25.12M commands/sec</strong></p>
+        <p>Same-price replacement · 10,000 initial orders · Apple M2 Pro</p>
+        <p class="small-note">
+          Measured December 10, 2026 · 60 runs per revision across six paired
+          captures
+        </p>
+      </div>
+    </div>
+    <div class="two-column">
+      <div>
+        <p>
+          <strong>Before:</strong> cancel the old order, destroy its FIFO node
+          and ID-index entry, then allocate both again when inserting the
+          replacement. Profiling recorded three allocations per unchanged
+          replacement, including its acknowledgement vector.
+        </p>
+        <p>
+          <strong>Now:</strong> retain the order and index entry, update the
+          quantity and price-level total, then splice the existing node to the
+          FIFO tail. This eliminates two storage allocation/deallocation pairs.
+        </p>
+        <p>
+          Because a resting book is uncrossed, a replacement at the same price
+          cannot trade. It can skip the matching loop; price-changing
+          replacements still use that path.
+        </p>
+      </div>
+      <div>
+        <div
+          class="allocation-comparison"
+          aria-label="Three allocations measured before; one measured after"
+        >
+          <div>
+            <strong>3</strong><span>allocations before<br />measured</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <div>
+            <strong>1</strong><span>allocation after<br />measured</span>
+          </div>
+        </div>
+        <pre><code>// After validation and level-total updates:
+handle.order-&gt;quantity = add-&gt;quantity; // Update the existing node.
+// Move to the FIFO tail; keep the indexed iterator valid.
+level.orders.splice(
+    level.orders.end(), level.orders, handle.order);</code></pre>
+        <p class="small-note">
+          The acknowledgement vector still allocates. Two diagnostic runs per
+          revision confirmed 3 → 1 allocations and 128 → 48 requested bytes per
+          same-price replacement.
+        </p>
+      </div>
+    </div>
+    <details class="technical-details comparison-results">
+      <summary>
+        Measured results across all workloads
+        <span aria-hidden="true">+</span>
+      </summary>
+      <p>
+        At 10,000 initial orders, mixed-workload throughput increased from
+        <strong>7.15M to 8.27M commands/sec (+15.7%)</strong>. Replacement
+        improved in every paired capture, with paired throughput ratios ranging
+        from 2.69× to 2.95×.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>
+            Median throughput · million commands/sec · 60 runs per workload,
+            size and revision
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Initial orders</th>
+              <th scope="col">Workload</th>
+              <th scope="col">Baseline</th>
+              <th scope="col">Optimized</th>
+              <th scope="col">Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1,000</th>
+              <td>Passive</td>
+              <td>12.448</td>
+              <td>12.390</td>
+              <td>-0.5%</td>
+            </tr>
+            <tr>
+              <th scope="row">1,000</th>
+              <td>Cancel</td>
+              <td>10.533</td>
+              <td>10.652</td>
+              <td>+1.1%</td>
+            </tr>
+            <tr>
+              <th scope="row">1,000</th>
+              <td>Replace</td>
+              <td>8.949</td>
+              <td>27.273</td>
+              <td>+204.8%</td>
+            </tr>
+            <tr>
+              <th scope="row">1,000</th>
+              <td>Aggressive</td>
+              <td>7.651</td>
+              <td>7.564</td>
+              <td>-1.1%</td>
+            </tr>
+            <tr>
+              <th scope="row">1,000</th>
+              <td>Sweep</td>
+              <td>5.542</td>
+              <td>5.755</td>
+              <td>+3.8%</td>
+            </tr>
+            <tr>
+              <th scope="row">1,000</th>
+              <td>Mixed</td>
+              <td>7.562</td>
+              <td>8.410</td>
+              <td>+11.2%</td>
+            </tr>
+            <tr>
+              <th scope="row">10,000</th>
+              <td>Passive</td>
+              <td>12.064</td>
+              <td>11.983</td>
+              <td>-0.7%</td>
+            </tr>
+            <tr>
+              <th scope="row">10,000</th>
+              <td>Cancel</td>
+              <td>10.403</td>
+              <td>10.369</td>
+              <td>-0.3%</td>
+            </tr>
+            <tr>
+              <th scope="row">10,000</th>
+              <td>Replace</td>
+              <td>8.668</td>
+              <td>25.115</td>
+              <td>+189.7%</td>
+            </tr>
+            <tr>
+              <th scope="row">10,000</th>
+              <td>Aggressive</td>
+              <td>7.556</td>
+              <td>7.475</td>
+              <td>-1.1%</td>
+            </tr>
+            <tr>
+              <th scope="row">10,000</th>
+              <td>Sweep</td>
+              <td>5.674</td>
+              <td>5.740</td>
+              <td>+1.2%</td>
+            </tr>
+            <tr>
+              <th scope="row">10,000</th>
+              <td>Mixed</td>
+              <td>7.148</td>
+              <td>8.267</td>
+              <td>+15.7%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note">
+        Fresh Release builds of baseline <code>224203a</code> and optimized
+        <code>23079ea</code>; identical Clang 23.1.5 settings and unchanged
+        workloads. Six pairs alternate execution order, with ten repetitions per
+        mode and one warmup per invocation. Battery power remained consistent.
+        Both revisions passed all 12 tests in Release and ASan/UBSan builds;
+        execution outcomes and checksums matched.
+      </p>
+      <p class="small-note">
+        Small throughput declines in other workloads are included above; their
+        paired ranges span gains and losses. Latency is noisier: full quantile
+        ranges and outliers are in the report. These short synthetic desktop
+        runs do not establish a universal latency improvement. An initial
+        capture with a power-source transition is retained in the download but
+        excluded from these results.
+      </p>
+    </details>
+    <p class="optimization-proof">
+      <strong>Priority stays correct.</strong> Splicing moves the order to the
+      back without invalidating its indexed iterator. Tests cover both sides,
+      every queue position, singleton queues, unchanged and changed quantities,
+      and subsequent fills.
+    </p>
+    <div class="source-links">
+      <a href="benchmarks/2026-12-10-replacement/report.md"
+        >Full comparison and methodology ↗</a
+      >
+      <a href="benchmarks/2026-12-10-replacement.zip" download
+        >Download raw results ↓</a
+      >
+
+      <a
+        href="https://github.com/remlap4/Order_Book/blob/23079eaed9f179cc3eb59433e9d33d5ead583a29/src/order_book.cpp#L75-L93"
+        >See the replacement path ↗</a
+      ><a
+        href="https://github.com/remlap4/Order_Book/blob/23079eaed9f179cc3eb59433e9d33d5ead583a29/docs/allocation-profile.md"
+        >Allocation profile and experiment ↗</a
+      ><a
+        href="https://github.com/remlap4/Order_Book/commit/23079eaed9f179cc3eb59433e9d33d5ead583a29"
+        >Implementation and tests ↗</a
+      >
+    </div>
+  </article>
+  <div class="two-column optimization-support">
+    <article>
+      <p class="eyebrow">Supporting design / Indexed cancellation</p>
+      <h3>Indexed cancellation avoids a queue scan</h3>
+      <p>
+        A hash index maps each live ID to its side, price and stable FIFO
+        iterator. Cancellation locates the order directly and unlinks its node
+        without searching the queue, preserving the priority of every surviving
+        order.
+      </p>
+      <p class="small-note">
+        Expected O(1) ID lookup + O(log P) price-level lookup + O(1) unlink,
+        where P is the number of occupied price levels.
+      </p>
+      <div class="source-links">
+        <a
+          href="https://github.com/remlap4/Order_Book/blob/23079eaed9f179cc3eb59433e9d33d5ead583a29/src/book_storage.hpp#L78-L90"
+          >See indexed removal ↗</a
+        >
+      </div>
+    </article>
+    <article>
+      <p class="eyebrow">Supporting design / Cached level totals</p>
+      <h3>Cached quantities avoid recounting each level</h3>
+      <p>
+        Each price level maintains its aggregate remaining quantity. Adds,
+        fills, cancellations and replacements update that total incrementally,
+        so queries do not rescan all orders to reconstruct depth.
+      </p>
+      <p class="small-note">
+        O(1) best-price summaries; depth snapshots visit only the requested
+        price levels. This is a design property, not a separately measured
+        speedup.
+      </p>
+      <div class="source-links">
+        <a
+          href="https://github.com/remlap4/Order_Book/blob/23079eaed9f179cc3eb59433e9d33d5ead583a29/src/order_book.cpp#L134-L159"
+          >See best-price and depth queries ↗</a
+        >
+      </div>
+    </article>
+  </div>
+  <p class="small-note">
+    The expandable December 6 results below document the historical baseline.
+    The measured speedup above compares fresh builds of both revisions under the
+    same capture conditions.
+  </p>
+  <details class="technical-details" id="performance">
+    <summary>
+      Historical baseline: December 6 workloads and timing methodology
+    </summary>
+    <p class="section-lede">
+      The public C++ baseline was measured on December 6, 2026. These results
+      describe synthetic in-memory workloads, with 10,000 initial orders—not
+      browser rendering or end-to-end trading latency.
+    </p>
+    <div
+      class="evidence-strip"
+      aria-label="Recorded mixed-workload benchmark highlights"
+    >
+      <div><strong>7.75M / sec</strong><span>commands processed</span></div>
+      <div><strong>84 ns</strong><span>median processing latency</span></div>
+      <div><strong>375 ns</strong><span>p99 processing latency</span></div>
+    </div>
+    <p class="small-note">
+      Synthetic mixed workload · 10,000 initial orders · Recorded C++ baseline.
+      Throughput is rounded here; the table retains the recorded precision.
+    </p>
+    <div class="table-wrap">
+      <table class="benchmark-table">
+        <caption>
+          10,000 initial orders · five fresh-book repetitions · seed 42
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Workload</th>
+            <th scope="col">Median commands/s</th>
+            <th scope="col">p50</th>
+            <th scope="col">p99</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Passive</th>
+            <td>11.947 million</td>
+            <td>83 ns</td>
+            <td>84 ns</td>
+          </tr>
+          <tr>
+            <th scope="row">Cancel</th>
+            <td>10.404 million</td>
+            <td>83 ns</td>
+            <td>125 ns</td>
+          </tr>
+          <tr>
+            <th scope="row">Replace</th>
+            <td>8.378 million</td>
+            <td>84 ns</td>
+            <td>167 ns</td>
+          </tr>
+          <tr>
+            <th scope="row">Aggressive</th>
+            <td>7.580 million</td>
+            <td>125 ns</td>
+            <td>167 ns</td>
+          </tr>
+          <tr>
+            <th scope="row">Sweep</th>
+            <td>5.798 million</td>
+            <td>84 ns</td>
+            <td>375 ns</td>
+          </tr>
+          <tr>
+            <th scope="row">Mixed</th>
+            <td>7.751 million</td>
+            <td>84 ns</td>
+            <td>375 ns</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two-column benchmark-notes">
+      <article>
+        <h3>What was timed</h3>
+        <p>
+          Apple M2 Pro, 16 GiB RAM, macOS 15.7.9; Clang 23.1.5, C++20, Release
+          −O3, sanitizers off. Each mode had a warmup and five repetitions.
+        </p>
+        <p>
+          Throughput includes result consumption. Separate latency samples time
+          <code>process()</code>, including event emission. Setup, generation,
+          I/O and invariant scans are excluded. Quantiles pool all-command
+          samples.
+        </p>
+      </article>
+      <article>
+        <h3>How to read the numbers</h3>
+        <p>
+          Matching samples include replenishment. Workloads do different amounts
+          of work, so their rates are not interchangeable. Clock steps are
+          roughly 41–42 ns; nanosecond units do not imply nanosecond precision.
+        </p>
+        <p>
+          These short desktop runs used battery power with background
+          applications active. They establish a reproducible starting point, not
+          production guarantees or evidence of an optimization speedup.
+        </p>
+      </article>
+    </div>
+    <div class="source-links">
+      <a
+        href="https://github.com/remlap4/Order_Book/blob/f19e1043e87a50034381b3b35364c2a557aa5158/results/baseline-2026-12-06.md"
+        >Full capture, ranges and reproduction ↗</a
+      ><a
+        href="https://github.com/remlap4/Order_Book/blob/f19e1043e87a50034381b3b35364c2a557aa5158/docs/benchmark-workloads.md"
+        >Workloads and timing boundaries ↗</a
+      >
+    </div>
+  </details>
+</section>
+<section id="playground" aria-labelledby="playground-title">
+  <div class="section-heading">
+    <p class="eyebrow">04 / Playground</p>
+    <h2 id="playground-title">
+      Playground: Simulate Orders and Inspect the Results
+    </h2>
+    <p>
+      Step through a guided example, then submit your own orders or run
+      continuous synthetic flow.
+    </p>
+  </div>
+  <p class="demo-disclosure">
+    This browser illustration runs JavaScript, with synthetic orders and integer
+    ticks. The C++ implementation and its measurements are described above.
+  </p>
+  <div class="try-strip" role="group" aria-label="Choose a guided example">
+    <button type="button" data-scenario="fifo">
+      <strong>01 · Watch FIFO</strong
+      ><span>Same price. First arrival fills first.</span>
+    </button>
+    <button type="button" data-scenario="sweep">
+      <strong>02 · Sweep the book</strong
+      ><span>Cross levels, then stop at the limit.</span>
+    </button>
+    <button type="button" data-scenario="replace">
+      <strong>03 · Replace an order</strong
+      ><span>Watch queue priority change.</span>
+    </button>
+  </div>
+  <noscript
+    ><p class="noscript-note">
+      Enable JavaScript to run the playground. The matching rules and
+      implementation notes above are still available.
+    </p></noscript
+  >
+  <div class="playground-controls">
+    <div class="mode-controls">
+      <label for="mode"
+        >Mode<select id="mode">
+          <option value="simulation">Continuous simulation</option>
+          <option value="guided" selected>Guided walkthrough</option>
+        </select></label
+      >
+      <label class="scenario-label" for="scenario" hidden
+        >Walkthrough<select id="scenario">
+          <option value="fifo">Price-time priority</option>
+          <option value="sweep">Partial fills &amp; price limits</option>
+          <option value="cancel">Cancellation</option>
+          <option value="replace">Replacement &amp; queue priority</option>
+        </select></label
+      >
+    </div>
+    <div class="transport">
+      <span id="run-status" class="run-status">Paused</span
+      ><button id="play" type="button" aria-pressed="false">▶ Play</button
+      ><button id="step" type="button" class="secondary">Step →</button
+      ><button id="reset" type="button" class="secondary">Reset</button
+      ><label class="speed-label" for="speed"
+        ><span class="sr-only">Playback speed</span
+        ><select id="speed">
+          <option value="1600">Slow</option>
+          <option value="800" selected>1×</option>
+          <option value="350">Fast</option>
+        </select></label
+      >
+    </div>
+  </div>
+  <div class="walkthrough-note">
+    <p id="step-count" class="eyebrow">Guided walkthrough</p>
+    <p id="narration" role="status" aria-live="polite"></p>
+    <code id="last-command">No command yet</code>
+  </div>
+  <div class="workspace">
+    <div class="book-panel">
+      <div class="book-summary">
+        <div><span>Best bid</span><strong id="best-bid">—</strong></div>
+        <div><span>Best ask</span><strong id="best-ask">—</strong></div>
+        <div><span>Live orders</span><strong id="live-count">0</strong></div>
+        <div><span>Commands</span><strong id="command-count">0</strong></div>
+      </div>
+      <div class="ladder-toolbar">
+        <span>DEMO / INTEGER TICKS</span>
+        <div class="view-toggle" role="group" aria-label="Depth visualization">
+          <button id="view-bars" type="button" aria-pressed="true">Bars</button
+          ><button id="view-line" type="button" aria-pressed="false">
+            Step line
+          </button>
+        </div>
+      </div>
+      <p id="depth-legend" class="depth-legend">
+        Bars: quantity at each price · shared scale across both sides
+      </p>
+      <div class="ladder-columns" aria-hidden="true">
+        <span>Price</span><span>Qty</span
+        ><span id="depth-heading">Level quantity</span
+        ><span>FIFO · first → last</span>
+      </div>
+      <section class="ladder-side sell-side" aria-labelledby="asks-heading">
+        <h3 id="asks-heading">SELL / ASKS <span>Higher prices above</span></h3>
+        <div
+          id="asks"
+          class="ladder-rows"
+          role="list"
+          aria-label="Sell price levels"
+        ></div>
+      </section>
+      <div class="spread-band">
+        <div><span>Last trade</span><strong id="last-price">—</strong></div>
+        <div>
+          <span>Spread</span
+          ><strong><span id="spread">—</span> <small>ticks</small></strong>
+        </div>
+        <span class="spread-caption">Best ask ↑<br />Best bid ↓</span>
+      </div>
+      <section class="ladder-side buy-side" aria-labelledby="bids-heading">
+        <h3 id="bids-heading">BUY / BIDS <span>Lower prices below</span></h3>
+        <div
+          id="bids"
+          class="ladder-rows"
+          role="list"
+          aria-label="Buy price levels"
+        ></div>
+      </section>
+      <p class="queue-help">
+        Each chip is <strong>#ID × remaining quantity</strong>. Select a chip to
+        cancel or replace it. All levels shown; equal-height rows represent
+        price levels, not equal price intervals.
+      </p>
+    </div>
+    <div class="right-rail">
+      <aside class="manual-panel" aria-labelledby="manual-title">
+        <p class="eyebrow">Make it your own</p>
+        <h3 id="manual-title">Submit a command</h3>
+        <p>
+          Manual commands pause playback. Submit an order, inspect the result,
+          then press Play to continue.
+        </p>
+        <form id="order-form">
+          <label for="operation"
+            >Action<select id="operation" name="kind">
+              <option value="ADD">Add order</option>
+              <option value="CANCEL">Cancel order</option>
+              <option value="REPLACE">Replace order</option>
+            </select></label
+          >
+          <div class="form-row">
+            <label for="order-id"
+              >Order ID · editable<input
+                id="order-id"
+                name="id"
+                type="number"
+                min="1"
+                max="999999"
+                step="1"
+                value="13"
+                required /></label
+            ><label id="side-field" for="side"
+              >Side<select id="side" name="side">
+                <option value="BUY">Buy</option>
+                <option value="SELL">Sell</option>
+              </select></label
+            >
+          </div>
+          <div class="form-row" id="price-quantity">
+            <label for="price"
+              >Price · ticks<input
+                id="price"
+                name="price"
+                type="number"
+                min="1"
+                max="100000"
+                step="1"
+                value="13"
+                required /></label
+            ><label for="quantity"
+              >Remaining quantity<input
+                id="quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                max="10000"
+                step="1"
+                value="3"
+                required
+            /></label>
+          </div>
+          <p id="action-help" class="input-help">
+            A crossing limit order matches immediately; any remainder rests.
+          </p>
+          <button type="submit">Submit command →</button>
+        </form>
+        <p class="input-help id-help">
+          After an accepted add, the ID advances to the next unused number. You
+          can still edit it to try a duplicate.
+        </p>
+        <button id="clear" type="button" class="text-button">
+          Start with an empty book
+        </button>
+      </aside>
+      <section class="tape-panel" aria-labelledby="tape-title">
+        <div class="event-heading">
+          <h3 id="tape-title">Recent trades</h3>
+          <span>Newest first</span>
+        </div>
+        <div class="tape-header">
+          <span>Time</span><span>Price</span><span>Qty</span><span>Taker</span>
+        </div>
+        <ol id="trades"></ol>
+        <p class="input-help">
+          Synthetic orders, matched by the engine. No live market data.
+        </p>
+      </section>
+    </div>
+  </div>
+  <details class="event-panel">
+    <summary class="event-heading">
+      <span>Execution log</span>
+      <span id="event-count">0 events</span>
+    </summary>
+    <ol
+      id="events"
+      aria-label="Command acknowledgements, rejections, and trades"
+    ></ol>
+    <p class="input-help">
+      Latest 80 events, newest first. A command is accepted before any resulting
+      trades are emitted.
+    </p>
+  </details>
+  <details class="technical-details">
+    <summary>Browser limits <span aria-hidden="true">+</span></summary>
+    <p>
+      The playground allows 100 live orders, IDs from 1 to 999,999, prices from
+      1 to 100,000 ticks, and remaining quantities from 1 to 10,000. These
+      deliberately small browser limits differ from the C++ contract.
+    </p>
+  </details>
+</section>
+<div class="case-closing">
+  <div class="source-links">
+    <a href="https://github.com/remlap4/Order_Book">C++ repository ↗</a
+    ><a
+      href="https://github.com/remlap4/Order_Book/blob/f19e1043e87a50034381b3b35364c2a557aa5158/docs/contract.md"
+      >Matching contract ↗</a
+    ><a
+      href="https://github.com/remlap4/Order_Book/blob/f19e1043e87a50034381b3b35364c2a557aa5158/docs/instructions.md"
+      >Build and run ↗</a
+    ><a href="#primer">Back to scenario ↑</a>
+  </div>
+</div>

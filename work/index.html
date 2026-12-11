@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Work · Palmer Zukerman Schure</title>
+<meta name="description" content="I'm Palmer, a math and computer science graduate in Toronto. Here are the things I've built, researched, and learned along the way.">
+<meta property="og:title" content="Work · Palmer Zukerman Schure">
+<meta property="og:description" content="A few things I've built, some research, and a little about me.">
+<meta property="og:image" content="https://remlap4.github.io/Portfolio/og-image.png">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../styles.css">
+<script src="../script.js" defer></script>
+
+</head>
+<body class="portfolio  ">
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="sidebar" id="sidebar">
+ <a class="identity" href="../" aria-label="Palmer Zukerman Schure, home"><span class="monogram">p<span>.</span></span><span>Palmer Zukerman Schure<small>A little corner of the internet.</small></span></a>
+ <p class="nav-label">Have a look around</p>
+ <nav class="primary-nav" aria-label="Main navigation"><a id="nav-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></svg><span>Home</span></a><a id="nav-work" href="../work/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12h18M10 12v3h4v-3"/></svg><span>Work</span></a><a id="nav-about" href="../about/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>About me</span></a><a id="nav-contact" href="../contact/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Contact</span></a></nav>
+ <div class="sidebar-bottom">
+  <a class="quiz-link" href="../quiz/" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-6 9h7l-1 9 12-13h-8l2-5Z"/></svg><span>A little quiz<small>For the curious</small></span><span aria-hidden="true">↗</span></a>
+  <div class="social-links"><a href="https://github.com/remlap4">GitHub ↗</a><a href="https://www.linkedin.com/in/palmer-zukerman-schure/">LinkedIn ↗</a></div>
+  <div class="sidebar-note"><span class="status-dot"></span> Toronto, Canada</div>
+ </div>
+</aside>
+<div class="site-body">
+ <header class="topbar">
+  <button class="mobile-menu" type="button" aria-label="Menu" aria-controls="sidebar" aria-expanded="false" hidden>☰ <span>Menu</span></button>
+  <span class="page-crumb">Work</span>
+  <div class="header-actions">
+   <button class="theme-toggle" type="button" aria-label="Switch colour theme" hidden><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
+   <details class="resume-menu" id="resume"><summary>Résumé <span aria-hidden="true">↓</span></summary><div class="resume-options">
+    <span class="menu-caption">Choose a version</span>
+    <a href="../resumes/SWE%20Resume/Palmer_Zukerman_Schure_Resume.pdf" download>Software engineering <span>PDF ↓</span></a>
+    <a href="../resumes/ML%20Resume/Palmer_Zukerman_Schure_Resume.pdf" download>Machine learning <span>PDF ↓</span></a>
+   </div></details>
+  </div>
+ </header>
+ <main id="main" class="content" tabindex="-1"><p class="eyebrow">Things I've spent time on</p><h1>My work<span class="accent">.</span></h1><p class="page-intro">Some things I built on my own, some with a team, and a few questions I chased at university.</p><div class="work-filters" role="group" aria-label="Filter work" hidden><button type="button" data-filter="all" aria-pressed="true">All work<span>6</span></button><button type="button" data-filter="projects" aria-pressed="false">Projects<span>2</span></button><button type="button" data-filter="internships" aria-pressed="false">Internships<span>2</span></button><button type="button" data-filter="research" aria-pressed="false">Research<span>2</span></button></div><p class="sr-only" id="filter-status" role="status"></p><div class="work-grid"><article class="work-card" data-category="projects">
+ <div class="card-top"><span class="category-label">Personal project</span><span class="card-index">01</span></div>
+ <h2><a href="../projects/order-book/">Limit order book &amp; matching engine</a></h2>
+ <p class="card-description">I wanted to understand what happens between placing an order and making a trade. So I built a matching engine in C++, then worked on making it faster.</p>
+ <div class="card-metric"><strong>7.75M / sec</strong><span>commands in a synthetic mixed workload · 10,000 initial orders</span></div>
+ <div class="card-tags"><span>C++20</span><span>Performance</span><span>Testing</span></div>
+ <div class="card-bottom"><span>Systems &amp; trading</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+ </article><article class="work-card" data-category="projects">
+ <div class="card-top"><span class="category-label">Personal project</span><span class="card-index">02</span></div>
+ <h2><a href="../projects/nba-odds/">Making sense of NBA odds</a></h2>
+ <p class="card-description">Four sportsbooks can give you four different prices for the same game. I built a pipeline to collect those odds and see what I could learn from the differences.</p>
+ <div class="card-metric"><strong>~3 million</strong><span>pregame odds snapshots collected</span></div>
+ <div class="card-tags"><span>Python</span><span>SQLite</span><span>Probability</span></div>
+ <div class="card-bottom"><span>May 2025 – present</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+ </article><article class="work-card" data-category="internships">
+ <div class="card-top"><span class="category-label">Internship · Bell Canada</span><span class="card-index">03</span></div>
+ <h2><a href="../projects/bell/">Finding faults before they spread</a></h2>
+ <p class="card-description">I worked on a way to spot deteriorating fibre connections and help field crews decide where to look first.</p>
+ <div class="card-metric"><strong>40,000</strong><span>monitoring points scored each day</span></div>
+ <div class="card-tags"><span>LightGBM</span><span>Impala</span><span>C++</span></div>
+ <div class="card-bottom"><span>Summer 2023</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+ </article><article class="work-card" data-category="research">
+ <div class="card-top"><span class="category-label">Research · McGill</span><span class="card-index">04</span></div>
+ <h2><a href="../projects/federated-learning/">Learning from different data</a></h2>
+ <p class="card-description">What happens when devices train a shared model, but each sees a different slice of the world? I compared two ways of keeping that training on track.</p>
+ <div class="card-metric"><strong>10 clients</strong><span>with deliberately different data distributions</span></div>
+ <div class="card-tags"><span>PyTorch</span><span>Flower</span><span>Federated learning</span></div>
+ <div class="card-bottom"><span>Summer 2025</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+ </article><article class="work-card" data-category="research">
+ <div class="card-top"><span class="category-label">Research · McGill</span><span class="card-index">05</span></div>
+ <h2><a href="../projects/expression-recognition/">Teaching a model to read expressions</a></h2>
+ <p class="card-description">I tried five ways of representing a face to find out which helped a model recognise expressions. Sometimes the simplest input worked best.</p>
+ <div class="card-metric"><strong>5 approaches</strong><span>compared under the same experimental protocol</span></div>
+ <div class="card-tags"><span>TensorFlow</span><span>AffectNet</span><span>Computer vision</span></div>
+ <div class="card-bottom"><span>Summer 2025</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+ </article><article class="work-card" data-category="internships">
+ <div class="card-top"><span class="category-label">Internship · CANFAR</span><span class="card-index">06</span></div>
+ <h2><a href="../projects/canfar/">Less time sorting records</a></h2>
+ <p class="card-description">I used Python to bring scattered financial and volunteer records together, then built a dashboard to make reporting easier.</p>
+ <div class="card-metric"><strong>400+ records</strong><span>brought into one place</span></div>
+ <div class="card-tags"><span>Python</span><span>Automation</span><span>Reporting</span></div>
+ <div class="card-bottom"><span>Summers 2022 &amp; 2024</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+ </article></div></main>
+ <footer class="page-footer"><span>Palmer Zukerman Schure</span><a href="mailto:palmer.schure@gmail.com">Say hello ↗</a></footer>
+</div>
+</body></html>

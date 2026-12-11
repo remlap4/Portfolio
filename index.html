@@ -1,495 +1,92 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <meta
-      name="description"
-      content="Palmer Zukerman Schure — mathematics, machine learning, data engineering, and software systems. Explore my selected work."
-    />
-    <title>Palmer Zukerman Schure | Portfolio</title>
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Palmer Zukerman Schure | Portfolio" />
-    <meta
-      property="og:description"
-      content="Selected projects in software engineering, machine learning, and data analysis."
-    />
-    <meta property="og:url" content="https://remlap4.github.io/Portfolio/" />
-    <meta property="og:image" content="https://remlap4.github.io/Portfolio/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Palmer Zukerman Schure — Software Engineering &amp; Machine Learning"
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="work-layout.js" defer></script>
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Home · Palmer Zukerman Schure</title>
+<meta name="description" content="I'm Palmer, a math and computer science graduate in Toronto. Here are the things I've built, researched, and learned along the way.">
+<meta property="og:title" content="Home · Palmer Zukerman Schure">
+<meta property="og:description" content="A few things I've built, some research, and a little about me.">
+<meta property="og:image" content="https://remlap4.github.io/Portfolio/og-image.png">
+<script src="./theme.js"></script>
+<link rel="stylesheet" href="./styles.css">
+<script src="./script.js" defer></script>
 
-    <!-- Navigation and both resume versions. -->
-    <header class="site-header wrap">
-      <a class="wordmark" href="#main" aria-label="Palmer Zukerman Schure, home"
-        >PZS<span>.</span></a
+</head>
+<body class="portfolio home-page ">
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="sidebar" id="sidebar">
+ <a class="identity" href="./" aria-label="Palmer Zukerman Schure, home"><span class="monogram">p<span>.</span></span><span>Palmer Zukerman Schure<small>A little corner of the internet.</small></span></a>
+ <p class="nav-label">Have a look around</p>
+ <nav class="primary-nav" aria-label="Main navigation"><a id="nav-home" href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></svg><span>Home</span></a><a id="nav-work" href="./work/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12h18M10 12v3h4v-3"/></svg><span>Work</span></a><a id="nav-about" href="./about/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>About me</span></a><a id="nav-contact" href="./contact/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Contact</span></a></nav>
+ <div class="sidebar-bottom">
+  <a class="quiz-link" href="./quiz/" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-6 9h7l-1 9 12-13h-8l2-5Z"/></svg><span>A little quiz<small>For the curious</small></span><span aria-hidden="true">↗</span></a>
+  <div class="social-links"><a href="https://github.com/remlap4">GitHub ↗</a><a href="https://www.linkedin.com/in/palmer-zukerman-schure/">LinkedIn ↗</a></div>
+  <div class="sidebar-note"><span class="status-dot"></span> Toronto, Canada</div>
+ </div>
+</aside>
+<div class="site-body">
+ <header class="topbar">
+  <button class="mobile-menu" type="button" aria-label="Menu" aria-controls="sidebar" aria-expanded="false" hidden>☰ <span>Menu</span></button>
+  <span class="page-crumb">Home</span>
+  <div class="header-actions">
+   <button class="theme-toggle" type="button" aria-label="Switch colour theme" hidden><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
+   <details class="resume-menu" id="resume"><summary>Résumé <span aria-hidden="true">↓</span></summary><div class="resume-options">
+    <span class="menu-caption">Choose a version</span>
+    <a href="./resumes/SWE%20Resume/Palmer_Zukerman_Schure_Resume.pdf" download>Software engineering <span>PDF ↓</span></a>
+    <a href="./resumes/ML%20Resume/Palmer_Zukerman_Schure_Resume.pdf" download>Machine learning <span>PDF ↓</span></a>
+   </div></details>
+  </div>
+ </header>
+ <main id="main" class="home-main" tabindex="-1"><section class="home-stage" aria-labelledby="home-title">
+  <div class="home-copy">
+    <p class="eyebrow home-greeting">Hey, I'm Palmer.</p>
+    <h1 id="home-title">
+      Palmer<br />Zukerman Schure<span class="accent">.</span>
+    </h1>
+    <p class="home-intro">
+      I like figuring out how things work.<br />Usually by trying to build them
+      myself.
+    </p>
+    <p class="home-description">
+      Math &amp; computer science at McGill. Now in Toronto,<br
+        class="wide-break"
+      />
+      writing code, climbing, and looking for what's next.
+    </p>
+    <div class="home-meta">
+      <span class="status-dot"></span> Open to work
+      <span class="meta-separator">/</span> Happy to relocate
+    </div>
+  </div>
+  <svg class="home-arrows" aria-hidden="true">
+    <defs>
+      <marker
+        id="arrow-tip"
+        markerWidth="12"
+        markerHeight="12"
+        refX="10"
+        refY="6"
+        orient="auto"
+        markerUnits="userSpaceOnUse"
       >
-      <nav aria-label="Main navigation">
-        <a href="#work">Selected work</a><a href="#about">About</a>
-        <details class="resume-menu">
-          <summary>Resumes <span aria-hidden="true">↓</span></summary>
-          <div class="resume-options">
-            <a href="resumes/ML%20Resume/Palmer_Zukerman_Schure_Resume.pdf" download
-              >Machine learning <span>PDF ↓</span></a
-            ><a href="resumes/SWE%20Resume/Palmer_Zukerman_Schure_Resume.pdf" download
-              >Software engineering <span>PDF ↓</span></a
-            >
-          </div>
-        </details>
-      </nav>
-    </header>
-    <main id="main" class="wrap">
-      <!-- Introduction -->
-      <section class="hero" aria-labelledby="intro-title">
-        <p class="eyebrow">Mathematics &amp; computer science</p>
-        <h1 id="intro-title">Palmer<br />Zukerman Schure<span>.</span></h1>
-        <p class="intro">
-          Building models, data tools, and software systems.<br class="desktop-break" />
-          Exploring the decisions behind them.
-        </p>
-        <div class="hero-links">
-          <a class="primary-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a
-          ><a href="https://github.com/remlap4">GitHub ↗</a
-          ><a href="https://www.linkedin.com/in/palmer-zukerman-schure/">LinkedIn ↗</a>
-        </div>
-        <div class="hero-aside" aria-hidden="true">MODELS / DATA / SYSTEMS</div>
-      </section>
+        <path d="M2 2 L10 6 L2 10" />
+      </marker>
+    </defs>
+    <path id="resume-arrow" marker-end="url(#arrow-tip)" />
+    <path id="work-arrow" marker-end="url(#arrow-tip)" />
+  </svg>
+  <a class="handwritten resume-note" href="#resume">Download my résumé</a>
+  <a class="handwritten work-note" href="work/">Check out my work</a>
+  <p class="home-footnote">
+    A few things I've made. A little about me.<br />Make yourself at home.
+  </p>
+  <div class="mobile-home-links">
+    <a class="text-link" href="work/">Explore my work →</a
+    ><a href="about/">A little about me →</a>
+  </div>
+</section>
+</main>
 
-      <!-- One collection for independent projects, research, and work experience. -->
-      <section id="work" class="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <h2 id="work-title" class="visually-hidden">Selected work</h2>
-          <div class="work-filters" role="group" aria-label="Bring a category to the top" hidden>
-            <button type="button" data-category="experience" aria-pressed="false">
-              Experience
-            </button>
-            <button type="button" data-category="research" aria-pressed="false">Research</button>
-            <button type="button" data-category="projects" aria-pressed="true">Projects</button>
-          </div>
-          <p>Different settings. The same curiosity.</p>
-        </div>
-        <p id="work-status" class="visually-hidden" role="status"></p>
-        <div class="work-grid-frame">
-          <div class="project-grid" data-active-category="projects">
-            <!-- Resting order: projects, experience, research. JS promotes the selected category. -->
-            <article class="project-card featured" data-category="projects" data-work="engine">
-              <div class="card-heading">
-                <p class="eyebrow">Independent project</p>
-                <span class="project-number">02</span>
-              </div>
-              <h3>Limit order book &amp; matching engine</h3>
-              <div class="card-small-metric">
-                <strong>7.75M / sec</strong
-                ><span>synthetic mixed workload · 10,000 initial orders</span>
-              </div>
-              <p class="card-description">
-                Price-time priority, careful memory management, and tested execution semantics.
-              </p>
-              <figure class="visual engine-visual">
-                <figcaption>Inside the matching engine <span>C++</span></figcaption>
-                <div class="engine-flow">
-                  <span>Incoming order</span><span aria-hidden="true">→</span
-                  ><span>Price level</span><span aria-hidden="true">→</span><span>FIFO queue</span>
-                </div>
-                <div class="engine-stats">
-                  <div>
-                    <strong>7.75M<span>/sec</span></strong
-                    ><small>Commands processed</small>
-                  </div>
-                  <div>
-                    <strong>375<span>ns</span></strong
-                    ><small>p99 processing latency</small>
-                  </div>
-                </div>
-                <p class="visual-note">
-                  84 ns median · Synthetic mixed workload<br />10,000 initial orders · Recorded C++
-                  baseline
-                </p>
-              </figure>
-              <p class="stack">
-                C++ <span>·</span> Performance <span>·</span> Differential testing
-              </p>
-              <a
-                aria-label="Explore Limit order book &amp; matching engine"
-                class="project-page-link"
-                href="projects/order-book/"
-              >
-                Explore this work <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-            <article class="project-card featured" data-category="projects" data-work="nba">
-              <div class="card-heading">
-                <p class="eyebrow">Independent project</p>
-                <span class="project-number">03</span>
-              </div>
-              <h3>NBA odds pipeline</h3>
-              <div class="project-metric">
-                <strong>~3M</strong><span>pregame odds snapshots</span>
-              </div>
-              <p class="card-description">
-                Cross-book matching, data quality, and forward-evaluated probability estimates.
-              </p>
-              <p class="stack">Python · SQLite</p>
-              <details class="project-details">
-                <summary aria-label="Explore NBA odds pipeline">
-                  Explore this work <span aria-hidden="true">↗</span>
-                </summary>
-                <div class="project-body">
-                  <p class="eyebrow">Independent project · May 2025 – Present</p>
-                  <h2>NBA odds pipeline</h2>
-                  <ul>
-                    <li>
-                      <strong>Data collection.</strong> Built a Python and SQLite data ingestion
-                      pipeline collecting approximately 3 million pregame NBA odds snapshots across
-                      four sportsbooks and roughly 1,200 games.
-                    </li>
-                    <li>
-                      <strong>Cross-book matching.</strong> Matched events and markets across
-                      sportsbooks so corresponding odds could be compared.
-                    </li>
-                    <li>
-                      <strong>Data quality.</strong> Automatically quarantined ambiguous records
-                      rather than including uncertain matches in the analysis.
-                    </li>
-                    <li>
-                      <strong>Probability estimation.</strong> Developed a de-vigged probability
-                      estimator that accounts for bookmaker margin when deriving probability
-                      estimates from sportsbook prices.
-                    </li>
-                    <li>
-                      <strong>Ensemble design.</strong> Compared individual sharp sportsbooks with
-                      ensembles, varying which bookmakers were included and the weights assigned to
-                      them.
-                    </li>
-                    <li>
-                      <strong>Forward evaluation.</strong> Achieved a 3.8% lower Brier score than
-                      retail consensus across 1,000 forward-evaluated moneyline predictions,
-                      measuring the quality of the probability estimates.
-                    </li>
-                    <li>
-                      <strong>Pricing analysis.</strong> Used ensemble probability estimates to
-                      identify discrepancies in retail sportsbook prices.
-                    </li>
-                    <li>
-                      <strong>Paper evaluation.</strong> Achieved +1.4% average closing-line value
-                      across 800 paper selections over 12 weeks. This is a comparison with closing
-                      prices, not a claim of realized betting profit.
-                    </li>
-                  </ul>
-                </div>
-              </details>
-            </article>
-            <article class="project-card compact" data-category="experience" data-work="bell">
-              <div class="card-heading">
-                <p class="eyebrow">Bell Canada · Internship</p>
-                <span class="project-number">01</span>
-              </div>
-              <h3>Fault-risk ranking</h3>
-              <div class="card-small-metric">
-                <strong>40,000</strong><span>monitoring points scored daily</span>
-              </div>
-              <p class="card-description">
-                Finding degrading connections across 40,000 fiber monitoring points, scored daily.
-              </p>
-              <figure class="visual bell-visual">
-                <figcaption>Time-based backtest <span>Top 50 weekly alerts</span></figcaption>
-                <p class="chart-description">Required repair or subsequently developed faults</p>
-                <div class="bar-row">
-                  <span>Before</span>
-                  <div class="bar-track"><span class="bar before"></span></div>
-                  <strong>25%</strong>
-                </div>
-                <div class="bar-row">
-                  <span>After</span>
-                  <div class="bar-track"><span class="bar after"></span></div>
-                  <strong>70%</strong>
-                </div>
-                <p class="visual-note">Reported backtesting results</p>
-              </figure>
-              <p class="stack">LightGBM <span>·</span> Impala <span>·</span> C++</p>
-              <!-- Keep the full overview here so it is available without JavaScript. -->
-              <details class="project-details">
-                <summary aria-label="Explore Fault-risk ranking">
-                  Explore this work <span aria-hidden="true">↗</span>
-                </summary>
-                <div class="project-body">
-                  <p class="eyebrow">
-                    Bell Canada · Business Intelligence Analyst Intern · Summer 2023
-                  </p>
-                  <h2>Fault-risk ranking</h2>
-                  <ul>
-                    <li>
-                      <strong>Daily data pipelines.</strong> Integrated technician measurements and
-                      service records from SAS, SQL, and Hadoop sources into daily data pipelines.
-                    </li>
-                    <li>
-                      <strong>Data processing.</strong> Implemented custom C++ user-defined
-                      functions in Impala as part of the data-processing workflow.
-                    </li>
-                    <li>
-                      <strong>Risk ranking.</strong> Built an automated fault-risk ranking system
-                      that scored 40,000 fiber monitoring points daily to identify degrading
-                      connections and shared upstream faults.
-                    </li>
-                    <li>
-                      <strong>Modeling approach.</strong> Combined LightGBM with exponentially
-                      weighted moving average (EWMA) and cumulative sum (CUSUM) change detection,
-                      alongside network-topology features.
-                    </li>
-                    <li>
-                      <strong>Backtesting.</strong> Increased the proportion of the top 50 weekly
-                      alerts requiring repair or subsequently developing faults from 25% to 70% in
-                      time-based backtesting.
-                    </li>
-                    <li>
-                      <strong>Field deployment.</strong> Deployed the system in a regional pilot
-                      used by field crews.
-                    </li>
-                    <li>
-                      <strong>Operational recommendations.</strong> Developed installation threshold
-                      recommendations with projected annual net savings of $100K in metro Toronto.
-                    </li>
-                    <li>
-                      <strong>Communication.</strong> Presented a phased rollout strategy to
-                      executives, connecting the technical work to operational decisions and
-                      projected business value.
-                    </li>
-                  </ul>
-                </div>
-              </details>
-            </article>
-            <article class="project-card compact" data-category="research" data-work="federated">
-              <div class="card-heading">
-                <p class="eyebrow">McGill · Supervised research</p>
-                <span class="project-number">04</span>
-              </div>
-              <h3>Federated learning</h3>
-              <div class="project-metric"><strong>10</strong><span>simulated clients</span></div>
-              <p class="card-description">
-                Comparing FedAvg and FedProx when client data distributions differ.
-              </p>
-              <p class="stack">PyTorch · Flower</p>
-              <details class="project-details">
-                <summary aria-label="Explore Federated learning">
-                  Explore this work <span aria-hidden="true">↗</span>
-                </summary>
-                <div class="project-body">
-                  <p class="eyebrow">McGill University · Professor Abbas Khalili · Summer 2025</p>
-                  <h2>Federated learning</h2>
-                  <ul>
-                    <li>
-                      <strong>Research question.</strong> Investigated how differences in the data
-                      available to individual clients affect federated learning, focusing on client
-                      drift, convergence, and the balance between local optimization and global
-                      model consistency.
-                    </li>
-                    <li>
-                      <strong>Implementation.</strong> Implemented FedAvg and FedProx using PyTorch
-                      and Flower, training convolutional neural networks on CIFAR-10 across 10
-                      simulated clients.
-                    </li>
-                    <li>
-                      <strong>Centralized baseline.</strong> Compared federated CNN training with
-                      centralized training to evaluate the trade-offs of learning across distributed
-                      clients.
-                    </li>
-                    <li>
-                      <strong>Data heterogeneity.</strong> Designed controlled experiments that
-                      varied client-level class imbalance, allowing the comparison to examine
-                      increasingly non-IID data distributions rather than assuming every client had
-                      similar training data.
-                    </li>
-                    <li>
-                      <strong>Regularization.</strong> Investigated FedProx’s proximal
-                      regularization and its effect on client drift and convergence, analyzing how
-                      local learning interacts with consistency across the global model.
-                    </li>
-                    <li>
-                      <strong>Results.</strong> Under highly non-IID data distributions, FedProx
-                      achieved 70% accuracy compared with 55% for FedAvg. This comparison reflects
-                      the reported experimental setting, rather than a universal advantage across
-                      all client distributions.
-                    </li>
-                    <li>
-                      <strong>Research output.</strong> Authored and presented a supervised research
-                      paper incorporating a literature review, theoretical analysis, and empirical
-                      evaluation.
-                    </li>
-                  </ul>
-                </div>
-              </details>
-            </article>
-            <article class="project-card compact" data-category="research" data-work="expressions">
-              <div class="card-heading">
-                <p class="eyebrow">McGill · Supervised research</p>
-                <span class="project-number">05</span>
-              </div>
-              <h3>Expression recognition</h3>
-              <div class="project-metric"><strong>5</strong><span>input representations</span></div>
-              <p class="card-description">
-                Training Xception models and evaluating facial-expression classification.
-              </p>
-              <p class="stack">TensorFlow · AffectNet</p>
-              <details class="project-details">
-                <summary aria-label="Explore Expression recognition">
-                  Explore this work <span aria-hidden="true">↗</span>
-                </summary>
-                <div class="project-body">
-                  <p class="eyebrow">McGill University · Professor Faten M’hiri · Summer 2025</p>
-                  <h2>Expression recognition</h2>
-                  <ul>
-                    <li>
-                      <strong>Research focus.</strong> Investigated facial-expression recognition in
-                      the context of non-invasive Alzheimer’s screening, comparing how different
-                      image representations support expression classification.
-                    </li>
-                    <li>
-                      <strong>Model training.</strong> Trained Xception models from scratch on
-                      AffectNet using TensorFlow.
-                    </li>
-                    <li>
-                      <strong>Feature pipelines.</strong> Developed and compared five
-                      facial-expression classification pipelines using raw pixels, grayscale images,
-                      histogram of oriented gradients (HOG), local binary patterns (LBP), and facial
-                      action units.
-                    </li>
-                    <li>
-                      <strong>Experimental comparison.</strong> Evaluated the alternative input
-                      representations under a common experimental protocol to compare their
-                      facial-expression classification performance.
-                    </li>
-                    <li>
-                      <strong>Results.</strong> Achieved approximately 90% held-out
-                      facial-expression classification accuracy with raw pixels. This metric
-                      measures expression recognition, not Alzheimer’s diagnostic accuracy.
-                    </li>
-                    <li>
-                      <strong>Research output.</strong> Authored and presented a supervised research
-                      paper with a literature review, theoretical analysis, and empirical
-                      evaluation.
-                    </li>
-                  </ul>
-                </div>
-              </details>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Personal introduction and portrait. -->
-      <section id="about" class="about" aria-labelledby="about-title">
-        <img
-          class="about-photo"
-          src="images/palmer.jpg"
-          alt="Palmer Zukerman Schure"
-          width="1206"
-          height="1808"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="about-copy">
-          <p class="eyebrow">A little beyond the work</p>
-          <h2 id="about-title">Nice to meet you.</h2>
-          <p>
-            I didn’t start university planning to study computer science. I was studying math and
-            biology at McGill when I took an introductory programming elective and enjoyed it enough
-            to switch majors. What hooked me was the problem-solving: figuring out how something
-            works, building it, and finding ways to make it better. That’s still what I enjoy most,
-            whether I’m working on a machine-learning pipeline or optimizing a piece of software.
-          </p>
-          <p>
-            After graduating from McGill, I spent time backpacking. My travels took me through East
-            and Southeast Asia and the European Alps, with long stays surfing in Indonesia and
-            skiing in the French Alps. These days, I’m back in Toronto, climbing several times a
-            week, skiing through the winter, and cycling whenever I can.
-          </p>
-          <p>
-            I’m looking for opportunities in software engineering, machine learning, and low-latency
-            systems, and I’m open to relocating for the right role.
-          </p>
-          <div class="education">
-            <span>McGill University</span><span>BSc Mathematics &amp; Computer Science · 2025</span>
-          </div>
-          <details class="additional-work">
-            <summary>
-              Also: automation &amp; reporting at CANFAR <span aria-hidden="true">+</span>
-            </summary>
-            <p class="eyebrow">Summer Intern · Summers 2022, 2024</p>
-            <ul>
-              <li>
-                <strong>Record consolidation.</strong> Automated the consolidation of more than 400
-                financial and volunteer records using Python and regular expressions.
-              </li>
-              <li>
-                <strong>Centralized information.</strong> Maintained centralized records, bringing
-                financial and volunteer information together for reporting.
-              </li>
-              <li>
-                <strong>Reporting.</strong> Created a self-updating reporting dashboard to support
-                access to the consolidated information.
-              </li>
-            </ul>
-          </details>
-        </div>
-      </section>
-
-      <!-- The quiz is optional; script.js fills in the questions and score. -->
-      <section class="quiz-section" aria-label="Portfolio quiz">
-        <details id="quiz">
-          <summary>
-            <span
-              ><span class="eyebrow">Just for fun</span
-              ><strong>Were you paying attention?</strong></span
-            ><span class="quiz-invitation">5 questions <span aria-hidden="true">↗</span></span>
-          </summary>
-          <div id="quiz-content">
-            <noscript
-              >Enable JavaScript to try the quiz. You can still explore all the work
-              above.</noscript
-            >
-          </div>
-        </details>
-      </section>
-    </main>
-
-    <!-- Contact -->
-    <footer class="wrap footer">
-      <div>
-        <p class="eyebrow">Have something in mind?</p>
-        <a class="contact-title" href="mailto:palmer.schure@gmail.com"
-          >Let’s talk. <span aria-hidden="true">↗</span></a
-        >
-      </div>
-      <div class="footer-links">
-        <a href="mailto:palmer.schure@gmail.com">Email ↗</a
-        ><a href="https://github.com/remlap4">GitHub ↗</a
-        ><a href="https://www.linkedin.com/in/palmer-zukerman-schure/">LinkedIn ↗</a>
-      </div>
-      <p class="footer-note">Palmer Zukerman Schure</p>
-      <a class="back-top" href="#main">Back to top ↑</a>
-    </footer>
-
-    <!-- Shared dialog: script.js copies the selected card’s details here. -->
-    <dialog id="project-dialog" aria-labelledby="dialog-title">
-      <div class="dialog-toolbar">
-        <span>Selected work / Overview</span
-        ><button type="button" class="close-dialog" aria-label="Close project overview">
-          Close ×
-        </button>
-      </div>
-      <div id="dialog-content"></div>
-    </dialog>
-  </body>
-</html>
+</div>
+</body></html>

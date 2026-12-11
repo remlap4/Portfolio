@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "order-book",
+    "category": "projects",
+    "label": "Personal project",
+    "title": "Limit order book & matching engine",
+    "description": "I wanted to understand what happens between placing an order and making a trade. So I built a matching engine in C++, then worked on making it faster.",
+    "metric": "7.75M / sec",
+    "metric_label": "commands in a synthetic mixed workload · 10,000 initial orders",
+    "tags": ["C++20", "Performance", "Testing"],
+    "context": "Systems & trading"
+  },
+  {
+    "slug": "nba-odds",
+    "category": "projects",
+    "label": "Personal project",
+    "title": "Making sense of NBA odds",
+    "description": "Four sportsbooks can give you four different prices for the same game. I built a pipeline to collect those odds and see what I could learn from the differences.",
+    "metric": "~3 million",
+    "metric_label": "pregame odds snapshots collected",
+    "tags": ["Python", "SQLite", "Probability"],
+    "context": "May 2025 – present"
+  },
+  {
+    "slug": "bell",
+    "category": "internships",
+    "label": "Internship · Bell Canada",
+    "title": "Finding faults before they spread",
+    "description": "I worked on a way to spot deteriorating fibre connections and help field crews decide where to look first.",
+    "metric": "40,000",
+    "metric_label": "monitoring points scored each day",
+    "tags": ["LightGBM", "Impala", "C++"],
+    "context": "Summer 2023"
+  },
+  {
+    "slug": "federated-learning",
+    "category": "research",
+    "label": "Research · McGill",
+    "title": "Learning from different data",
+    "description": "What happens when devices train a shared model, but each sees a different slice of the world? I compared two ways of keeping that training on track.",
+    "metric": "10 clients",
+    "metric_label": "with deliberately different data distributions",
+    "tags": ["PyTorch", "Flower", "Federated learning"],
+    "context": "Summer 2025"
+  },
+  {
+    "slug": "expression-recognition",
+    "category": "research",
+    "label": "Research · McGill",
+    "title": "Teaching a model to read expressions",
+    "description": "I tried five ways of representing a face to find out which helped a model recognise expressions. Sometimes the simplest input worked best.",
+    "metric": "5 approaches",
+    "metric_label": "compared under the same experimental protocol",
+    "tags": ["TensorFlow", "AffectNet", "Computer vision"],
+    "context": "Summer 2025"
+  },
+  {
+    "slug": "canfar",
+    "category": "internships",
+    "label": "Internship · CANFAR",
+    "title": "Less time sorting records",
+    "description": "I used Python to bring scattered financial and volunteer records together, then built a dashboard to make reporting easier.",
+    "metric": "400+ records",
+    "metric_label": "brought into one place",
+    "tags": ["Python", "Automation", "Reporting"],
+    "context": "Summers 2022 & 2024"
+  }
+]

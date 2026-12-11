@@ -1,0 +1,60 @@
+<section class="case-block">
+  <h2>The question</h2>
+  <p>
+    Sportsbooks don't always agree on the price of a bet. I wanted to see
+    whether combining information from several books could give me better
+    probability estimates than taking any one price at face value.
+  </p>
+</section>
+<section class="case-block">
+  <h2>Getting the data into shape</h2>
+  <p>
+    I built a Python and SQLite pipeline that collected roughly 3 million
+    pregame odds snapshots across four sportsbooks and about 1,200 NBA games.
+    The first challenge was making sure I was comparing the same game and market
+    across each source.
+  </p>
+  <p>
+    I matched events and markets across the books and automatically set aside
+    ambiguous records. If I couldn't confidently identify a match, it didn't
+    belong in the comparison.
+  </p>
+</section>
+<section class="case-block">
+  <h2>From prices to probabilities</h2>
+  <p>
+    Bookmaker prices include a margin, so I built a de-vigged estimator to
+    account for it. I then compared individual sharp sportsbooks with ensembles,
+    changing which books were included and how much weight each received.
+  </p>
+  <p>
+    I used the resulting probability estimates to look for differences in retail
+    prices, evaluating the predictions on games that came later rather than the
+    data used to develop the approach.
+  </p>
+</section>
+<div class="result-grid">
+  <div>
+    <strong>3.8% lower</strong
+    ><span
+      >Brier score than retail consensus across 1,000 forward-evaluated
+      moneyline predictions</span
+    >
+  </div>
+  <div>
+    <strong>+1.4%</strong
+    ><span
+      >Average closing-line value across 800 paper selections over 12
+      weeks</span
+    >
+  </div>
+</div>
+<section class="case-block">
+  <h2>What those numbers mean</h2>
+  <p>
+    The Brier score measures how good the probability estimates were.
+    Closing-line value compares the selected prices with the prices available
+    near the start of the game. These were paper selections, so the second
+    figure isn't a claim of money made betting.
+  </p>
+</section>

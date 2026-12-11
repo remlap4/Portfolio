@@ -1,0 +1,53 @@
+<section class="case-block">
+  <h2>A shared model, different starting points</h2>
+  <p>
+    Federated learning lets several clients train a model without bringing all
+    their data into one place. But what if one client mostly sees one class of
+    image and another sees something completely different?
+  </p>
+  <p>
+    With Professor Abbas Khalili at McGill in summer 2025, I explored how those
+    differences affect training, convergence, and client drift: the tendency for
+    local models to move away from one another.
+  </p>
+</section>
+<section class="case-block">
+  <h2>What I tried</h2>
+  <p>
+    I implemented FedAvg and FedProx using PyTorch and Flower, training
+    convolutional neural networks on CIFAR-10 across 10 simulated clients. I
+    also trained a centralised baseline for comparison.
+  </p>
+  <p>
+    I deliberately varied the class balance on each client. That let me compare
+    the methods as the clients' data became less alike, rather than assuming
+    they all had a representative sample.
+  </p>
+  <p>
+    FedProx adds a penalty that discourages each local model from straying too
+    far from the shared model. I looked at how that changed client drift and
+    convergence.
+  </p>
+</section>
+<div class="result-grid">
+  <div>
+    <strong>70%</strong
+    ><span>FedProx accuracy in the reported highly non-IID setting</span>
+  </div>
+  <div>
+    <strong>55%</strong><span>FedAvg accuracy in the same setting</span>
+  </div>
+</div>
+<section class="case-block">
+  <h2>What I took from it</h2>
+  <p>
+    FedProx helped in this particular experiment with very uneven client data.
+    That doesn't mean it wins under every distribution. The useful part was
+    seeing how the balance between local learning and a consistent shared model
+    changes as the data changes.
+  </p>
+  <p>
+    I wrote and presented a supervised research paper bringing together the
+    literature, theoretical analysis, and experiments.
+  </p>
+</section>
