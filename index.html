@@ -91,7 +91,8 @@
               </div>
               <h3>Limit order book &amp; matching engine</h3>
               <div class="card-small-metric">
-                <strong>2M / sec</strong><span>in-memory commands processed</span>
+                <strong>7.75M / sec</strong
+                ><span>synthetic mixed workload · 10,000 initial orders</span>
               </div>
               <p class="card-description">
                 Price-time priority, careful memory management, and tested execution semantics.
@@ -104,15 +105,18 @@
                 </div>
                 <div class="engine-stats">
                   <div>
-                    <strong>2M<span>/sec</span></strong
+                    <strong>7.75M<span>/sec</span></strong
                     ><small>Commands processed</small>
                   </div>
                   <div>
-                    <strong>3<span>µs</span></strong
+                    <strong>375<span>ns</span></strong
                     ><small>p99 processing latency</small>
                   </div>
                 </div>
-                <p class="visual-note">Measured in-memory performance</p>
+                <p class="visual-note">
+                  84 ns median · Synthetic mixed workload<br />10,000 initial orders · Recorded C++
+                  baseline
+                </p>
               </figure>
               <p class="stack">
                 C++ <span>·</span> Performance <span>·</span> Differential testing

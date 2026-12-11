@@ -1,0 +1,168 @@
+clock=steady_clock quantiles=nearest_rank operation_0=add operation_1=cancel operation_2=replace release_build=1 sanitizers=0
+ metric=clock_pair_ns samples=10000 min=0 p50=0 p95=42 p99=42 max=4417
+workload=passive seed=42 initial_live=1000 initial_levels=20 commands=1000 command_bytes=80000 adds=1000 cancels=0 replaces=0 warmup_per_mode=1 repetitions_per_mode=10
+run=1 elapsed_ns=79708 commands_per_second=12545792.14 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=2000 final_live=2000 checksum=9250692833821921299
+run=1 operation=0 metric=latency_ns samples=1000 min=0 p50=83 p95=84 p99=125 max=2167
+run=2 elapsed_ns=82584 commands_per_second=12108883.08 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=2000 final_live=2000 checksum=9250692833821921299
+run=2 operation=0 metric=latency_ns samples=1000 min=0 p50=83 p95=84 p99=84 max=4625
+run=3 elapsed_ns=80708 commands_per_second=12390345.44 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=2000 final_live=2000 checksum=9250692833821921299
+run=3 operation=0 metric=latency_ns samples=1000 min=0 p50=83 p95=84 p99=125 max=3125
+run=4 elapsed_ns=82917 commands_per_second=12060253.02 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=2000 final_live=2000 checksum=9250692833821921299
+run=4 operation=0 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=84 max=2125
+run=5 elapsed_ns=80208 commands_per_second=12467584.28 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=2000 final_live=2000 checksum=9250692833821921299
+run=5 operation=0 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=84 max=2167
+run=6 elapsed_ns=106708 commands_per_second=9371368.595 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=2000 final_live=2000 checksum=9250692833821921299
+run=6 operation=0 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=84 max=10084
+run=7 elapsed_ns=83209 commands_per_second=12017930.75 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=2000 final_live=2000 checksum=9250692833821921299
+run=7 operation=0 metric=latency_ns samples=1000 min=0 p50=83 p95=84 p99=125 max=3291
+run=8 elapsed_ns=79750 commands_per_second=12539184.95 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=2000 final_live=2000 checksum=9250692833821921299
+run=8 operation=0 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=84 max=2125
+run=9 elapsed_ns=79584 commands_per_second=12565339.77 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=2000 final_live=2000 checksum=9250692833821921299
+run=9 operation=0 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=84 max=2917
+run=10 elapsed_ns=79875 commands_per_second=12519561.82 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=2000 final_live=2000 checksum=9250692833821921299
+run=10 operation=0 metric=latency_ns samples=1000 min=41 p50=42 p95=84 p99=84 max=2167
+ metric=commands_per_second samples=10 min=9371368.595 p50=12390345.44 p95=12565339.77 p99=12565339.77 max=12565339.77
+pooled operation=0 metric=latency_ns samples=10000 min=0 p50=83 p95=84 p99=84 max=10084
+pooled operation=all metric=latency_ns samples=10000 min=0 p50=83 p95=84 p99=84 max=10084
+workload=cancel seed=42 initial_live=1000 initial_levels=20 commands=1000 command_bytes=80000 adds=0 cancels=1000 replaces=0 warmup_per_mode=1 repetitions_per_mode=10
+run=1 elapsed_ns=94750 commands_per_second=10554089.71 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=0 max_live=1000 final_live=0 checksum=14006093610531260914
+run=1 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=125 max=125
+run=2 elapsed_ns=94666 commands_per_second=10563454.67 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=0 max_live=1000 final_live=0 checksum=14006093610531260914
+run=2 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=125 max=125
+run=3 elapsed_ns=94083 commands_per_second=10628912.77 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=0 max_live=1000 final_live=0 checksum=14006093610531260914
+run=3 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=125 max=209
+run=4 elapsed_ns=93542 commands_per_second=10690385.07 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=0 max_live=1000 final_live=0 checksum=14006093610531260914
+run=4 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=125 max=209
+run=5 elapsed_ns=101792 commands_per_second=9823954.731 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=0 max_live=1000 final_live=0 checksum=14006093610531260914
+run=5 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=125 max=167
+run=6 elapsed_ns=94000 commands_per_second=10638297.87 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=0 max_live=1000 final_live=0 checksum=14006093610531260914
+run=6 operation=1 metric=latency_ns samples=1000 min=0 p50=83 p95=84 p99=125 max=208
+run=7 elapsed_ns=93834 commands_per_second=10657117.89 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=0 max_live=1000 final_live=0 checksum=14006093610531260914
+run=7 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=125 max=125
+run=8 elapsed_ns=93584 commands_per_second=10685587.28 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=0 max_live=1000 final_live=0 checksum=14006093610531260914
+run=8 operation=1 metric=latency_ns samples=1000 min=0 p50=83 p95=84 p99=125 max=208
+run=9 elapsed_ns=93500 commands_per_second=10695187.17 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=0 max_live=1000 final_live=0 checksum=14006093610531260914
+run=9 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=125 max=208
+run=10 elapsed_ns=93125 commands_per_second=10738255.03 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=0 max_live=1000 final_live=0 checksum=14006093610531260914
+run=10 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=84 p99=125 max=167
+ metric=commands_per_second samples=10 min=9823954.731 p50=10638297.87 p95=10738255.03 p99=10738255.03 max=10738255.03
+pooled operation=1 metric=latency_ns samples=10000 min=0 p50=83 p95=84 p99=125 max=209
+pooled operation=all metric=latency_ns samples=10000 min=0 p50=83 p95=84 p99=125 max=209
+workload=replace seed=42 initial_live=1000 initial_levels=20 commands=1000 command_bytes=80000 adds=0 cancels=0 replaces=1000 warmup_per_mode=1 repetitions_per_mode=10
+run=1 elapsed_ns=110708 commands_per_second=9032770.893 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=1000 final_live=1000 checksum=9562027084744656790
+run=1 operation=2 metric=latency_ns samples=1000 min=42 p50=84 p95=125 p99=166 max=209
+run=2 elapsed_ns=244833 commands_per_second=4084416.725 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=1000 final_live=1000 checksum=9562027084744656790
+run=2 operation=2 metric=latency_ns samples=1000 min=83 p50=84 p95=125 p99=125 max=209
+run=3 elapsed_ns=111833 commands_per_second=8941904.447 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=1000 final_live=1000 checksum=9562027084744656790
+run=3 operation=2 metric=latency_ns samples=1000 min=41 p50=84 p95=125 p99=166 max=250
+run=4 elapsed_ns=111125 commands_per_second=8998875.141 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=1000 final_live=1000 checksum=9562027084744656790
+run=4 operation=2 metric=latency_ns samples=1000 min=41 p50=84 p95=125 p99=125 max=209
+run=5 elapsed_ns=111167 commands_per_second=8995475.276 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=1000 final_live=1000 checksum=9562027084744656790
+run=5 operation=2 metric=latency_ns samples=1000 min=42 p50=84 p95=125 p99=125 max=167
+run=6 elapsed_ns=111833 commands_per_second=8941904.447 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=1000 final_live=1000 checksum=9562027084744656790
+run=6 operation=2 metric=latency_ns samples=1000 min=41 p50=84 p95=125 p99=125 max=209
+run=7 elapsed_ns=112042 commands_per_second=8925224.469 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=1000 final_live=1000 checksum=9562027084744656790
+run=7 operation=2 metric=latency_ns samples=1000 min=41 p50=84 p95=125 p99=125 max=250
+run=8 elapsed_ns=111500 commands_per_second=8968609.865 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=1000 final_live=1000 checksum=9562027084744656790
+run=8 operation=2 metric=latency_ns samples=1000 min=83 p50=84 p95=125 p99=125 max=209
+run=9 elapsed_ns=111750 commands_per_second=8948545.861 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=1000 final_live=1000 checksum=9562027084744656790
+run=9 operation=2 metric=latency_ns samples=1000 min=41 p50=84 p95=125 p99=125 max=167
+run=10 elapsed_ns=111042 commands_per_second=9005601.484 accepted=1000 rejected=0 events=1000 fills=0 traded_quantity=0 min_live=1000 max_live=1000 final_live=1000 checksum=9562027084744656790
+run=10 operation=2 metric=latency_ns samples=1000 min=41 p50=84 p95=125 p99=125 max=250
+ metric=commands_per_second samples=10 min=4084416.725 p50=8948545.861 p95=9032770.893 p99=9032770.893 max=9032770.893
+pooled operation=2 metric=latency_ns samples=10000 min=41 p50=84 p95=125 p99=125 max=250
+pooled operation=all metric=latency_ns samples=10000 min=41 p50=84 p95=125 p99=125 max=250
+workload=aggressive seed=42 initial_live=1000 initial_levels=20 commands=2000 command_bytes=120000 adds=2000 cancels=0 replaces=0 warmup_per_mode=1 repetitions_per_mode=10
+run=1 elapsed_ns=258417 commands_per_second=7739428.908 accepted=2000 rejected=0 events=3000 fills=1000 traded_quantity=10000 min_live=1000 max_live=1001 final_live=1000 checksum=8452042608496106602
+run=1 operation=0 metric=latency_ns samples=2000 min=42 p50=125 p95=167 p99=167 max=292
+run=2 elapsed_ns=267542 commands_per_second=7475461.797 accepted=2000 rejected=0 events=3000 fills=1000 traded_quantity=10000 min_live=1000 max_live=1001 final_live=1000 checksum=8452042608496106602
+run=2 operation=0 metric=latency_ns samples=2000 min=41 p50=125 p95=167 p99=167 max=291
+run=3 elapsed_ns=267167 commands_per_second=7485954.478 accepted=2000 rejected=0 events=3000 fills=1000 traded_quantity=10000 min_live=1000 max_live=1001 final_live=1000 checksum=8452042608496106602
+run=3 operation=0 metric=latency_ns samples=2000 min=41 p50=125 p95=167 p99=167 max=250
+run=4 elapsed_ns=267167 commands_per_second=7485954.478 accepted=2000 rejected=0 events=3000 fills=1000 traded_quantity=10000 min_live=1000 max_live=1001 final_live=1000 checksum=8452042608496106602
+run=4 operation=0 metric=latency_ns samples=2000 min=41 p50=125 p95=166 p99=167 max=250
+run=5 elapsed_ns=258000 commands_per_second=7751937.984 accepted=2000 rejected=0 events=3000 fills=1000 traded_quantity=10000 min_live=1000 max_live=1001 final_live=1000 checksum=8452042608496106602
+run=5 operation=0 metric=latency_ns samples=2000 min=42 p50=125 p95=166 p99=167 max=12000
+run=6 elapsed_ns=261041 commands_per_second=7661631.698 accepted=2000 rejected=0 events=3000 fills=1000 traded_quantity=10000 min_live=1000 max_live=1001 final_live=1000 checksum=8452042608496106602
+run=6 operation=0 metric=latency_ns samples=2000 min=41 p50=125 p95=167 p99=167 max=292
+run=7 elapsed_ns=261333 commands_per_second=7653070.986 accepted=2000 rejected=0 events=3000 fills=1000 traded_quantity=10000 min_live=1000 max_live=1001 final_live=1000 checksum=8452042608496106602
+run=7 operation=0 metric=latency_ns samples=2000 min=41 p50=125 p95=167 p99=167 max=250
+run=8 elapsed_ns=261375 commands_per_second=7651841.224 accepted=2000 rejected=0 events=3000 fills=1000 traded_quantity=10000 min_live=1000 max_live=1001 final_live=1000 checksum=8452042608496106602
+run=8 operation=0 metric=latency_ns samples=2000 min=41 p50=125 p95=167 p99=167 max=250
+run=9 elapsed_ns=272458 commands_per_second=7340580.934 accepted=2000 rejected=0 events=3000 fills=1000 traded_quantity=10000 min_live=1000 max_live=1001 final_live=1000 checksum=8452042608496106602
+run=9 operation=0 metric=latency_ns samples=2000 min=42 p50=125 p95=167 p99=208 max=334
+run=10 elapsed_ns=261084 commands_per_second=7660369.843 accepted=2000 rejected=0 events=3000 fills=1000 traded_quantity=10000 min_live=1000 max_live=1001 final_live=1000 checksum=8452042608496106602
+run=10 operation=0 metric=latency_ns samples=2000 min=42 p50=125 p95=167 p99=167 max=250
+ metric=commands_per_second samples=10 min=7340580.934 p50=7651841.224 p95=7751937.984 p99=7751937.984 max=7751937.984
+pooled operation=0 metric=latency_ns samples=20000 min=41 p50=125 p95=167 p99=167 max=12000
+pooled operation=all metric=latency_ns samples=20000 min=41 p50=125 p95=167 p99=167 max=12000
+workload=sweep seed=42 initial_live=1000 initial_levels=20 commands=4000 command_bytes=200000 adds=4000 cancels=0 replaces=0 warmup_per_mode=1 repetitions_per_mode=10
+run=1 elapsed_ns=822708 commands_per_second=4861992.347 accepted=4000 rejected=0 events=7000 fills=3000 traded_quantity=30000 min_live=1000 max_live=1003 final_live=1000 checksum=16251397311490380516
+run=1 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=459 max=625
+run=2 elapsed_ns=714625 commands_per_second=5597341.263 accepted=4000 rejected=0 events=7000 fills=3000 traded_quantity=30000 min_live=1000 max_live=1003 final_live=1000 checksum=16251397311490380516
+run=2 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=416 max=5125
+run=3 elapsed_ns=709542 commands_per_second=5637439.362 accepted=4000 rejected=0 events=7000 fills=3000 traded_quantity=30000 min_live=1000 max_live=1003 final_live=1000 checksum=16251397311490380516
+run=3 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=375 max=500
+run=4 elapsed_ns=711667 commands_per_second=5620606.267 accepted=4000 rejected=0 events=7000 fills=3000 traded_quantity=30000 min_live=1000 max_live=1003 final_live=1000 checksum=16251397311490380516
+run=4 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=417 max=583
+run=5 elapsed_ns=730542 commands_per_second=5475386.768 accepted=4000 rejected=0 events=7000 fills=3000 traded_quantity=30000 min_live=1000 max_live=1003 final_live=1000 checksum=16251397311490380516
+run=5 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=458 max=6708
+run=6 elapsed_ns=742250 commands_per_second=5389019.872 accepted=4000 rejected=0 events=7000 fills=3000 traded_quantity=30000 min_live=1000 max_live=1003 final_live=1000 checksum=16251397311490380516
+run=6 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=417 max=542
+run=7 elapsed_ns=745916 commands_per_second=5362534.119 accepted=4000 rejected=0 events=7000 fills=3000 traded_quantity=30000 min_live=1000 max_live=1003 final_live=1000 checksum=16251397311490380516
+run=7 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=417 max=542
+run=8 elapsed_ns=752125 commands_per_second=5318264.916 accepted=4000 rejected=0 events=7000 fills=3000 traded_quantity=30000 min_live=1000 max_live=1003 final_live=1000 checksum=16251397311490380516
+run=8 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=417 max=542
+run=9 elapsed_ns=745875 commands_per_second=5362828.892 accepted=4000 rejected=0 events=7000 fills=3000 traded_quantity=30000 min_live=1000 max_live=1003 final_live=1000 checksum=16251397311490380516
+run=9 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=417 max=500
+run=10 elapsed_ns=825584 commands_per_second=4845055.137 accepted=4000 rejected=0 events=7000 fills=3000 traded_quantity=30000 min_live=1000 max_live=1003 final_live=1000 checksum=16251397311490380516
+run=10 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=417 max=4792
+ metric=commands_per_second samples=10 min=4845055.137 p50=5362828.892 p95=5637439.362 p99=5637439.362 max=5637439.362
+pooled operation=0 metric=latency_ns samples=40000 min=41 p50=84 p95=375 p99=417 max=6708
+pooled operation=all metric=latency_ns samples=40000 min=41 p50=84 p95=375 p99=417 max=6708
+workload=mixed seed=42 initial_live=1000 initial_levels=20 commands=6000 command_bytes=280000 adds=4000 cancels=1000 replaces=1000 warmup_per_mode=1 repetitions_per_mode=10
+run=1 elapsed_ns=775542 commands_per_second=7736524.908 accepted=6000 rejected=0 events=8000 fills=2000 traded_quantity=20000 min_live=999 max_live=1003 final_live=1000 checksum=5253767511494123666
+run=1 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=375 max=500
+run=1 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=125 p99=125 max=209
+run=1 operation=2 metric=latency_ns samples=1000 min=83 p50=84 p95=125 p99=125 max=291
+run=2 elapsed_ns=783166 commands_per_second=7661211.033 accepted=6000 rejected=0 events=8000 fills=2000 traded_quantity=20000 min_live=999 max_live=1003 final_live=1000 checksum=5253767511494123666
+run=2 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=416 max=10083
+run=2 operation=1 metric=latency_ns samples=1000 min=0 p50=83 p95=125 p99=167 max=500
+run=2 operation=2 metric=latency_ns samples=1000 min=42 p50=125 p95=125 p99=250 max=1042
+run=3 elapsed_ns=795000 commands_per_second=7547169.811 accepted=6000 rejected=0 events=8000 fills=2000 traded_quantity=20000 min_live=999 max_live=1003 final_live=1000 checksum=5253767511494123666
+run=3 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=375 max=500
+run=3 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=125 p99=125 max=167
+run=3 operation=2 metric=latency_ns samples=1000 min=83 p50=84 p95=125 p99=125 max=209
+run=4 elapsed_ns=804208 commands_per_second=7460756.421 accepted=6000 rejected=0 events=8000 fills=2000 traded_quantity=20000 min_live=999 max_live=1003 final_live=1000 checksum=5253767511494123666
+run=4 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=417 max=18458
+run=4 operation=1 metric=latency_ns samples=1000 min=41 p50=84 p95=167 p99=375 max=5042
+run=4 operation=2 metric=latency_ns samples=1000 min=83 p50=125 p95=125 p99=167 max=2417
+run=5 elapsed_ns=778250 commands_per_second=7709604.883 accepted=6000 rejected=0 events=8000 fills=2000 traded_quantity=20000 min_live=999 max_live=1003 final_live=1000 checksum=5253767511494123666
+run=5 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=375 max=500
+run=5 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=125 p99=125 max=209
+run=5 operation=2 metric=latency_ns samples=1000 min=42 p50=84 p95=125 p99=125 max=209
+run=6 elapsed_ns=768458 commands_per_second=7807843.76 accepted=6000 rejected=0 events=8000 fills=2000 traded_quantity=20000 min_live=999 max_live=1003 final_live=1000 checksum=5253767511494123666
+run=6 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=459 max=8333
+run=6 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=125 p99=208 max=334
+run=6 operation=2 metric=latency_ns samples=1000 min=41 p50=125 p95=166 p99=208 max=8792
+run=7 elapsed_ns=768500 commands_per_second=7807417.046 accepted=6000 rejected=0 events=8000 fills=2000 traded_quantity=20000 min_live=999 max_live=1003 final_live=1000 checksum=5253767511494123666
+run=7 operation=0 metric=latency_ns samples=4000 min=41 p50=83 p95=375 p99=375 max=542
+run=7 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=125 p99=125 max=167
+run=7 operation=2 metric=latency_ns samples=1000 min=83 p50=84 p95=125 p99=125 max=167
+run=8 elapsed_ns=766292 commands_per_second=7829913.401 accepted=6000 rejected=0 events=8000 fills=2000 traded_quantity=20000 min_live=999 max_live=1003 final_live=1000 checksum=5253767511494123666
+run=8 operation=0 metric=latency_ns samples=4000 min=41 p50=83 p95=375 p99=375 max=500
+run=8 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=125 p99=125 max=208
+run=8 operation=2 metric=latency_ns samples=1000 min=83 p50=84 p95=125 p99=125 max=250
+run=9 elapsed_ns=783000 commands_per_second=7662835.249 accepted=6000 rejected=0 events=8000 fills=2000 traded_quantity=20000 min_live=999 max_live=1003 final_live=1000 checksum=5253767511494123666
+run=9 operation=0 metric=latency_ns samples=4000 min=41 p50=84 p95=375 p99=375 max=458
+run=9 operation=1 metric=latency_ns samples=1000 min=41 p50=83 p95=125 p99=125 max=209
+run=9 operation=2 metric=latency_ns samples=1000 min=42 p50=84 p95=125 p99=125 max=250
+run=10 elapsed_ns=775917 commands_per_second=7732785.852 accepted=6000 rejected=0 events=8000 fills=2000 traded_quantity=20000 min_live=999 max_live=1003 final_live=1000 checksum=5253767511494123666
+run=10 operation=0 metric=latency_ns samples=4000 min=41 p50=83 p95=375 p99=375 max=500
+run=10 operation=1 metric=latency_ns samples=1000 min=0 p50=83 p95=125 p99=125 max=209
+run=10 operation=2 metric=latency_ns samples=1000 min=83 p50=84 p95=125 p99=125 max=208
+ metric=commands_per_second samples=10 min=7460756.421 p50=7709604.883 p95=7829913.401 p99=7829913.401 max=7829913.401
+pooled operation=0 metric=latency_ns samples=40000 min=41 p50=84 p95=375 p99=416 max=18458
+pooled operation=1 metric=latency_ns samples=10000 min=0 p50=83 p95=125 p99=167 max=5042
+pooled operation=2 metric=latency_ns samples=10000 min=41 p50=84 p95=125 p99=167 max=8792
+pooled operation=all metric=latency_ns samples=60000 min=0 p50=84 p95=375 p99=375 max=18458

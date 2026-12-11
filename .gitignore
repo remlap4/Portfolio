@@ -2,6 +2,12 @@
 /mockups/
 /CONTEXT.md
 
+# Excluded benchmark captures and routine build output.
+# Keep published runs, summaries, scripts, compiler settings, test results,
+# and the downloadable ZIP linked from the order-book page.
+/projects/order-book/benchmarks/**/initial-power-transition/
+/projects/order-book/benchmarks/**/*-build.txt
+
 # OS metadata
 .DS_Store
 ._*

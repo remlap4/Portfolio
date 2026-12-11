@@ -43,7 +43,10 @@ function commandText(command) {
 // reversed for the display. Both sides use the same horizontal quantity scale.
 function withDepth(levels) {
   let cumulative = 0;
-  return levels.map((level) => ({ ...level, cumulative: (cumulative += level.quantity) }));
+  return levels.map((level) => ({
+    ...level,
+    cumulative: (cumulative += level.quantity),
+  }));
 }
 
 function renderSide(target, levels, maximum, side) {
@@ -251,7 +254,7 @@ function reset(empty = false) {
   $('#narration').textContent = empty
     ? 'An empty book. Submit a command or press Play to generate new order flow.'
     : isGuided()
-      ? selected().intro
+      ? `${selected().intro} Press Step to submit the first command, or Play to watch the sequence.`
       : 'The book starts with synthetic resting liquidity. Press Play for continuous order flow, or Step to advance one command.';
   render();
 }
@@ -263,6 +266,15 @@ $('#clear').addEventListener('click', () => {
   $('#mode').value = 'simulation';
   reset(true);
 });
+// Scenario shortcuts restart a guided example through the same reset path as the selectors.
+for (const button of document.querySelectorAll('[data-scenario]')) {
+  button.addEventListener('click', () => {
+    $('#mode').value = 'guided';
+    $('#scenario').value = button.dataset.scenario;
+    reset();
+    $('#step').focus({ preventScroll: true });
+  });
+}
 $('#scenario').addEventListener('change', () => reset());
 $('#mode').addEventListener('change', () => reset());
 $('#speed').addEventListener('change', () => {

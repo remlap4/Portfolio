@@ -1,0 +1,29 @@
+Test project /tmp/order-book-comparison-2026-12-10/baseline-release
+      Start  1: allocation_profile
+ 1/12 Test  #1: allocation_profile ...............   Passed    0.73 sec
+      Start  2: benchmark_harness
+ 2/12 Test  #2: benchmark_harness ................   Passed    0.15 sec
+      Start  3: benchmark_cli
+ 3/12 Test  #3: benchmark_cli ....................   Passed    0.11 sec
+      Start  4: benchmark_cli_invalid
+ 4/12 Test  #4: benchmark_cli_invalid ............   Passed    0.00 sec
+      Start  5: benchmark_workloads
+ 5/12 Test  #5: benchmark_workloads ..............   Passed    0.43 sec
+      Start  6: replay_cli
+ 6/12 Test  #6: replay_cli .......................   Passed    0.17 sec
+      Start  7: contract
+ 7/12 Test  #7: contract .........................   Passed    0.11 sec
+      Start  8: book_storage
+ 8/12 Test  #8: book_storage .....................   Passed    0.33 sec
+      Start  9: replay_parser
+ 9/12 Test  #9: replay_parser ....................   Passed    0.14 sec
+      Start 10: reference_model
+10/12 Test #10: reference_model ..................   Passed    0.11 sec
+      Start 11: randomized_differential
+11/12 Test #11: randomized_differential ..........   Passed    0.12 sec
+      Start 12: demo_smoke
+12/12 Test #12: demo_smoke .......................   Passed    0.13 sec
+
+100% tests passed out of 12
+
+Total Test time (real) =   2.54 sec

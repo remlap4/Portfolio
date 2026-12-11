@@ -1,0 +1,555 @@
+{
+  "revisions": {
+    "baseline": "224203a4100f38b666180ff97ab6c7095d77dc8b",
+    "candidate": "23079eaed9f179cc3eb59433e9d33d5ead583a29"
+  },
+  "builds": {
+    "baseline-release": {
+      "tests": "passed",
+      "benchmark_sha256": "c72e9ec4a16891f441c80823447895b97f52fd08c2ade1d461992bd1ddb65bcf"
+    },
+    "baseline-sanitize": {
+      "tests": "passed",
+      "benchmark_sha256": "38d0e336c5acf78d23f61611bd13fdbdd84b6de3d60386cf41af97c25d7ea3f2"
+    },
+    "candidate-release": {
+      "tests": "passed",
+      "benchmark_sha256": "97e45e035a87eca75426ef6c5d15d9068ff19a9dd4673e99a324047948728435"
+    },
+    "candidate-sanitize": {
+      "tests": "passed",
+      "benchmark_sha256": "92a0ff1b77d8a3df59a9f11badd1716e3865be415ff4397b86ff31d1205f8cdd"
+    }
+  },
+  "start_utc": "2026-12-10T23:34:23.473291+00:00",
+  "protocol": {
+    "pairs": 6,
+    "repetitions_per_mode": 10,
+    "warmups_per_mode": 1,
+    "seed": 42,
+    "initial_orders": [
+      1000,
+      10000
+    ],
+    "primary": "replace, 10000 initial orders: median throughput",
+    "aggregation": "median of all 60 per-run throughput values per revision and workload/size; median and range of six paired capture-median ratios; latency summaries are medians of six per-capture pooled quantiles, not globally pooled quantiles",
+    "order": "Odd pairs baseline then candidate; even pairs candidate then baseline. Odd pairs 1000 then 10000; even pairs 10000 then 1000."
+  },
+  "host_before": {
+    "os": {
+      "command": [
+        "sw_vers"
+      ],
+      "exit_code": 0,
+      "output": "ProductName:\t\tmacOS\nProductVersion:\t\t15.7.9\nBuildVersion:\t\t24G830\n"
+    },
+    "hardware": {
+      "command": [
+        "sysctl",
+        "hw.model",
+        "hw.memsize",
+        "hw.ncpu",
+        "machdep.cpu.brand_string"
+      ],
+      "exit_code": 0,
+      "output": "hw.model: Mac14,9\nhw.memsize: 17179869184\nhw.ncpu: 10\nmachdep.cpu.brand_string: Apple M2 Pro\n"
+    },
+    "power": {
+      "command": [
+        "pmset",
+        "-g",
+        "batt"
+      ],
+      "exit_code": 0,
+      "output": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=7536739)\t100%; discharging; (no estimate) present: true\n"
+    },
+    "power_settings": {
+      "command": [
+        "pmset",
+        "-g",
+        "custom"
+      ],
+      "exit_code": 0,
+      "output": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         5\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           0\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         10\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10\n"
+    },
+    "thermal": {
+      "command": [
+        "pmset",
+        "-g",
+        "therm"
+      ],
+      "exit_code": 0,
+      "output": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n"
+    },
+    "load": {
+      "command": [
+        "uptime"
+      ],
+      "exit_code": 0,
+      "output": "18:34  up 69 days, 23 hrs, 1 user, load averages: 2.48 2.67 2.46\n"
+    },
+    "activity": {
+      "command": [
+        "top",
+        "-l",
+        "1",
+        "-n",
+        "0"
+      ],
+      "exit_code": 0,
+      "output": "Processes: 592 total, 6 running, 586 sleeping, 3422 threads \n2026/12/10 18:34:23\nLoad Avg: 2.48, 2.67, 2.46 \nCPU usage: 12.46% user, 14.2% sys, 73.50% idle \nSharedLibs: 699M resident, 162M data, 106M linkedit.\nMemRegions: 448032 total, 5414M resident, 497M private, 2255M shared.\nPhysMem: 15G used (2078M wired, 1277M compressor), 849M unused.\nVM: 264T vsize, 5703M framework vsize, 4887807(0) swapins, 6214624(0) swapouts.\nNetworks: packets: 416828317/485G in, 71301931/16G out.\nDisks: 217591701/4451G read, 102608319/1964G written.\n\n\n"
+    }
+  },
+  "power_samples": [
+    {
+      "pair": 1,
+      "at_utc": "2026-12-10T23:34:24.144952+00:00",
+      "power": {
+        "command": [
+          "pmset",
+          "-g",
+          "batt"
+        ],
+        "exit_code": 0,
+        "output": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=7536739)\t100%; discharging; (no estimate) present: true\n"
+      }
+    },
+    {
+      "pair": 2,
+      "at_utc": "2026-12-10T23:34:25.748858+00:00",
+      "power": {
+        "command": [
+          "pmset",
+          "-g",
+          "batt"
+        ],
+        "exit_code": 0,
+        "output": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=7536739)\t100%; discharging; (no estimate) present: true\n"
+      }
+    },
+    {
+      "pair": 3,
+      "at_utc": "2026-12-10T23:34:27.360980+00:00",
+      "power": {
+        "command": [
+          "pmset",
+          "-g",
+          "batt"
+        ],
+        "exit_code": 0,
+        "output": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=7536739)\t100%; discharging; (no estimate) present: true\n"
+      }
+    },
+    {
+      "pair": 4,
+      "at_utc": "2026-12-10T23:34:29.005970+00:00",
+      "power": {
+        "command": [
+          "pmset",
+          "-g",
+          "batt"
+        ],
+        "exit_code": 0,
+        "output": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=7536739)\t100%; discharging; (no estimate) present: true\n"
+      }
+    },
+    {
+      "pair": 5,
+      "at_utc": "2026-12-10T23:34:30.602032+00:00",
+      "power": {
+        "command": [
+          "pmset",
+          "-g",
+          "batt"
+        ],
+        "exit_code": 0,
+        "output": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=7536739)\t100%; discharging; (no estimate) present: true\n"
+      }
+    },
+    {
+      "pair": 6,
+      "at_utc": "2026-12-10T23:34:32.194611+00:00",
+      "power": {
+        "command": [
+          "pmset",
+          "-g",
+          "batt"
+        ],
+        "exit_code": 0,
+        "output": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=7536739)\t100%; discharging; (no estimate) present: true\n"
+      }
+    }
+  ],
+  "invocations": [
+    {
+      "file": "pair-1-baseline-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:24.152860+00:00",
+      "end_utc": "2026-12-10T23:34:24.227097+00:00",
+      "sha256": "ee045f1c0a4b3ea879d62a3514a5ba1051918f5b972c4ddf12be1d224fc46a40"
+    },
+    {
+      "file": "pair-1-candidate-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:24.227398+00:00",
+      "end_utc": "2026-12-10T23:34:24.298311+00:00",
+      "sha256": "2b4cc88440f8412890032871dd54674eda5cf888baf2dd3b81649a7629545aaa"
+    },
+    {
+      "file": "pair-1-baseline-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:24.298617+00:00",
+      "end_utc": "2026-12-10T23:34:25.042899+00:00",
+      "sha256": "9dc7d894fb9a72a72672c1c7224466b82a8adfb21186adca00ccb4339c94b981"
+    },
+    {
+      "file": "pair-1-candidate-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:25.043271+00:00",
+      "end_utc": "2026-12-10T23:34:25.748540+00:00",
+      "sha256": "42c98ba2ef57381b3d4692cfb46a263f5ca601db142dba3ebe0e0845ec0851cb"
+    },
+    {
+      "file": "pair-2-candidate-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:25.757117+00:00",
+      "end_utc": "2026-12-10T23:34:26.473781+00:00",
+      "sha256": "01668f4996b6d4199c4eecd16970c45878f81483dad1aea31a881b1c02aab44e"
+    },
+    {
+      "file": "pair-2-baseline-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:26.474104+00:00",
+      "end_utc": "2026-12-10T23:34:27.212930+00:00",
+      "sha256": "156f1cc61e39aa2563eaa053093a698fe24c165fea759d1e6f2931e135b42026"
+    },
+    {
+      "file": "pair-2-candidate-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:27.213286+00:00",
+      "end_utc": "2026-12-10T23:34:27.285242+00:00",
+      "sha256": "6c23f8da2509ac3e3a47f30c8b349fa2b302c71c9fbaab918591c31c6de48f70"
+    },
+    {
+      "file": "pair-2-baseline-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:27.285639+00:00",
+      "end_utc": "2026-12-10T23:34:27.360636+00:00",
+      "sha256": "bc98f1f6a6fa3c5845eeb9a1862c1eadcf9e711ba4e8ccc821143991b0d0e36f"
+    },
+    {
+      "file": "pair-3-baseline-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:27.370208+00:00",
+      "end_utc": "2026-12-10T23:34:27.445451+00:00",
+      "sha256": "0f6126dc9fc5e570d9e1a13821933ab622dde2e0cb0bdb319c0e0d7d2abdae88"
+    },
+    {
+      "file": "pair-3-candidate-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:27.445764+00:00",
+      "end_utc": "2026-12-10T23:34:27.517696+00:00",
+      "sha256": "4b7c160dae2863d164b11e9619a24dca3b42c8393e6b7b3fe234070eda12b161"
+    },
+    {
+      "file": "pair-3-baseline-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:27.517926+00:00",
+      "end_utc": "2026-12-10T23:34:28.289631+00:00",
+      "sha256": "7c3a59d564761261ef6a562d10d913cd99367dc0fcc0d3499419c35a8e5c6c22"
+    },
+    {
+      "file": "pair-3-candidate-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:28.289984+00:00",
+      "end_utc": "2026-12-10T23:34:29.005665+00:00",
+      "sha256": "54acef1966d90b9e22c9a715cf2ea67bdf04c1733ca006296a2b030af62f3469"
+    },
+    {
+      "file": "pair-4-candidate-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:29.015639+00:00",
+      "end_utc": "2026-12-10T23:34:29.707434+00:00",
+      "sha256": "132e38032b36b9cadfbd2bbb4b50f392d99bd3d0690e504fdbd54eb428447ec3"
+    },
+    {
+      "file": "pair-4-baseline-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:29.707749+00:00",
+      "end_utc": "2026-12-10T23:34:30.454458+00:00",
+      "sha256": "08fae44f1792315e85b82abdf3f342fc391f291d07620bd53bcb6cad30e675a2"
+    },
+    {
+      "file": "pair-4-candidate-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:30.454791+00:00",
+      "end_utc": "2026-12-10T23:34:30.526895+00:00",
+      "sha256": "530dcfe1a2bde6ccd3b0f17f4933b4bbebec86f30d15c230e01176999ba47c05"
+    },
+    {
+      "file": "pair-4-baseline-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:30.527204+00:00",
+      "end_utc": "2026-12-10T23:34:30.601729+00:00",
+      "sha256": "f96038c6bd46e549c70df715ed61881ff2932fedb2892a81cce91503a273b20f"
+    },
+    {
+      "file": "pair-5-baseline-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:30.609829+00:00",
+      "end_utc": "2026-12-10T23:34:30.683919+00:00",
+      "sha256": "1a1bd70d032b865db05b8ad2ad0848f656d82c31f04901f50e92e873009bb3e1"
+    },
+    {
+      "file": "pair-5-candidate-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:30.684237+00:00",
+      "end_utc": "2026-12-10T23:34:30.754221+00:00",
+      "sha256": "c65da2307265007ce212616b2de9f2089b281337a44b118bce531b51404ef40d"
+    },
+    {
+      "file": "pair-5-baseline-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:30.754538+00:00",
+      "end_utc": "2026-12-10T23:34:31.484056+00:00",
+      "sha256": "3f865a6311482c166603fb4bea81fbd5fdf97e0ef8080a4d4fb34069bdc6f798"
+    },
+    {
+      "file": "pair-5-candidate-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:31.484419+00:00",
+      "end_utc": "2026-12-10T23:34:32.194261+00:00",
+      "sha256": "c4194415e7e530e9ed92eff12e5165ba13e43351edf015e2e93152a9e401eb69"
+    },
+    {
+      "file": "pair-6-candidate-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:32.203305+00:00",
+      "end_utc": "2026-12-10T23:34:32.917256+00:00",
+      "sha256": "a2ec528ccfa74b4fb7a3cf790063648a943af0568ba9fd87cc762e340897f4cb"
+    },
+    {
+      "file": "pair-6-baseline-10000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "10000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:32.917610+00:00",
+      "end_utc": "2026-12-10T23:34:33.651197+00:00",
+      "sha256": "7a26ded4c775027fdcb3ae531254c176df88734b6c90a96d21f278af0f0314eb"
+    },
+    {
+      "file": "pair-6-candidate-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/candidate-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:33.651557+00:00",
+      "end_utc": "2026-12-10T23:34:33.722113+00:00",
+      "sha256": "ff0a8f03d0a43649e471e23f9f78f6c5fad67c4f0688d88c45a5da0d920b9393"
+    },
+    {
+      "file": "pair-6-baseline-1000.txt",
+      "command": [
+        "/tmp/order-book-comparison-2026-12-10/baseline-release/order_book_benchmark",
+        "1000",
+        "42",
+        "10"
+      ],
+      "start_utc": "2026-12-10T23:34:33.722440+00:00",
+      "end_utc": "2026-12-10T23:34:33.796452+00:00",
+      "sha256": "8bb5fdc33d3606445fb94f0b376c9d10db5fb3efa1ab6022241f2d529113320f"
+    }
+  ],
+  "compiler": {
+    "command": [
+      "/Users/Palmer/Documents/Projects/Order_Book/.tools/llvm/bin/clang++",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "clang version 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Users/Palmer/Documents/Projects/Order_Book/.tools/llvm/bin\n"
+  },
+  "cmake": {
+    "command": [
+      "/Users/Palmer/Documents/Projects/Order_Book/.tools/cmake-venv/bin/cmake",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "cmake version 4.4.5\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+  },
+  "end_utc": "2026-12-10T23:34:33.796780+00:00",
+  "host_after": {
+    "os": {
+      "command": [
+        "sw_vers"
+      ],
+      "exit_code": 0,
+      "output": "ProductName:\t\tmacOS\nProductVersion:\t\t15.7.9\nBuildVersion:\t\t24G830\n"
+    },
+    "hardware": {
+      "command": [
+        "sysctl",
+        "hw.model",
+        "hw.memsize",
+        "hw.ncpu",
+        "machdep.cpu.brand_string"
+      ],
+      "exit_code": 0,
+      "output": "hw.model: Mac14,9\nhw.memsize: 17179869184\nhw.ncpu: 10\nmachdep.cpu.brand_string: Apple M2 Pro\n"
+    },
+    "power": {
+      "command": [
+        "pmset",
+        "-g",
+        "batt"
+      ],
+      "exit_code": 0,
+      "output": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=7536739)\t100%; discharging; (no estimate) present: true\n"
+    },
+    "power_settings": {
+      "command": [
+        "pmset",
+        "-g",
+        "custom"
+      ],
+      "exit_code": 0,
+      "output": "Battery Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         5\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           0\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n lowpowermode         0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         10\n womp                 1\n networkoversleep     0\n sleep                1\n tcpkeepalive         1\n disksleep            10\n"
+    },
+    "thermal": {
+      "command": [
+        "pmset",
+        "-g",
+        "therm"
+      ],
+      "exit_code": 0,
+      "output": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n"
+    },
+    "load": {
+      "command": [
+        "uptime"
+      ],
+      "exit_code": 0,
+      "output": "18:34  up 69 days, 23 hrs, 1 user, load averages: 2.56 2.68 2.46\n"
+    },
+    "activity": {
+      "command": [
+        "top",
+        "-l",
+        "1",
+        "-n",
+        "0"
+      ],
+      "exit_code": 0,
+      "output": "Processes: 592 total, 4 running, 588 sleeping, 3404 threads \n2026/12/10 18:34:34\nLoad Avg: 2.56, 2.68, 2.46 \nCPU usage: 25.87% user, 25.12% sys, 48.99% idle \nSharedLibs: 699M resident, 162M data, 106M linkedit.\nMemRegions: 447992 total, 5406M resident, 497M private, 2245M shared.\nPhysMem: 15G used (2082M wired, 1277M compressor), 848M unused.\nVM: 264T vsize, 5703M framework vsize, 4887811(0) swapins, 6214624(0) swapouts.\nNetworks: packets: 416828440/485G in, 71302088/16G out.\nDisks: 217591704/4451G read, 102608379/1964G written.\n\n\n"
+    }
+  }
+}
