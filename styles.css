@@ -797,6 +797,13 @@ h3 {
 .case-study > h1 {
   max-width: 700px;
 }
+.project-subtitle {
+  color: var(--muted);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
 .case-study > .card-tags {
   margin-bottom: 38px;
 }

@@ -86,9 +86,10 @@ for i,p in enumerate(PROJECTS,1):
  <div class="card-bottom"><span>{escape(p['context'])}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
  </article>''')
  if p['slug'] != 'order-book':
-  body = f'''<article class="case-study"><p class="eyebrow">{p['label']} · {p['context']}</p><h1>{escape(p['title'])}</h1><p class="page-intro">{escape(p['description'])}</p><div class="card-tags">{''.join(f'<span>{escape(t)}</span>' for t in p['tags'])}</div>{(PAGES / (p['slug']+'.html')).read_text()}<a class="text-link" href="../../work/">← Back to all work</a></article>'''
+  subtitle = f'<p class="project-subtitle">{escape(p["subtitle"])}</p>' if p.get('subtitle') else ''
+  body = f'''<article class="case-study"><p class="eyebrow">{p['label']} · {p['context']}</p><h1>{escape(p['title'])}</h1>{subtitle}<p class="page-intro">{escape(p['description'])}</p><div class="card-tags">{''.join(f'<span>{escape(t)}</span>' for t in p['tags'])}</div>{(PAGES / (p['slug']+'.html')).read_text()}<a class="text-link" href="../../work/">← Back to all work</a></article>'''
   render(f"projects/{p['slug']}/index.html",p['title'],'work',body)
 filters = ''.join(f'<button type="button" data-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label}<span>{count}</span></button>' for key,label,count in [('all','All work',6),('projects','Projects',2),('internships','Internships',2),('research','Research',2)])
 render('work/index.html','Work','work',f'''<p class="eyebrow">Things I've spent time on</p><h1>My work<span class="accent">.</span></h1><p class="page-intro">Some things I built on my own, some with a team, and a few questions I chased at university.</p><div class="work-filters" role="group" aria-label="Filter work" hidden>{filters}</div><p class="sr-only" id="filter-status" role="status"></p><div class="work-grid">{''.join(cards)}</div>''')
-render('projects/order-book/index.html','Limit order book & matching engine','work',(PAGES / 'order-book.html').read_text(),demo=True)
+render('projects/order-book/index.html','Limit Order Book & Matching Engine','work',(PAGES / 'order-book.html').read_text(),demo=True)
 print('Built 11 static pages.')
